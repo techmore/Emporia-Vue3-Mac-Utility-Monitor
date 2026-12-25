@@ -88,6 +88,7 @@ class HouseControlTests(unittest.TestCase):
         page = self.client.get('/home-3d')
         self.assertEqual(page.status_code, 200)
         self.assertIn(b'/static/house-control/home-3d.js', page.data)
+        self.assertRegex(page.data, rb'<input type="checkbox" id="home3d-temperature-field">')
 
     def test_mapping_persists_privately_and_rejects_stale_tab_revision(self):
         payload = self.payload([self.binding()])

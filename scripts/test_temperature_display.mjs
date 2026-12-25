@@ -45,3 +45,25 @@ for(const bounds of [{minX:0,maxX:10,minZ:0,maxZ:6},{minX:-5,maxX:2,minZ:3,maxZ:
  for(const [x,y,z] of points)assert(x>=bounds.minX&&x<=bounds.maxX&&z>=bounds.minZ&&z<=bounds.maxZ&&y>=2.6);
 }
 console.log('Barn gables keep eaves and ridge within either footprint orientation');
+
+const {fieldLevels,fieldAt,fieldColor,paintField,FIELD_REACH}=await import('../frontend/house-control/src/temperature-field.js');
+const fieldPlan={levels:[{id:'first',name:'First',elevation:0},{id:'up',name:'Up',elevation:3}],
+ rooms:[{id:'a',rect:[0,0,4,4]},{id:'b',rect:[4,0,4,4]},{id:'c',rect:[0,0,4,4],level:'up'}]};
+const placed=(room_id,position,value,stale=false)=>({placement:{room_id,position},metrics:{temperature_f:value},stale});
+assert.equal(fieldLevels(fieldPlan,[]).size,0);
+assert.equal(fieldLevels(fieldPlan,[{metrics:{temperature_f:70}},placed('gone',[1,1],70)]).size,0);
+assert.equal(fieldLevels(fieldPlan,[placed('a',[1,1],70),placed('b',[6,1],80,true),placed('b',[6,2],null)]).size,0);
+const twoLevels=fieldLevels(fieldPlan,[placed('a',[1,2],0),placed('b',[7,2],80),placed('c',[1,1],99)]);
+assert.deepEqual([...twoLevels.keys()],['first']);
+const points=[{x:1,z:2,value:70},{x:7,z:2,value:80}];
+assert(Math.abs(fieldAt(points,1,2)-70)<.05);assert(Math.abs(fieldAt(points,4,2)-75)<1e-9);
+for(let x=0;x<=8;x+=.5){const value=fieldAt(points,x,1);assert(value>=70&&value<=80);}
+assert(fieldAt(points,2,2)<fieldAt(points,5,2));
+assert.equal(fieldAt(points,1-FIELD_REACH-.1,2),null);
+const bands={cold:[0,0,200],comfortable:[200,200,0],warm:[200,100,0],hot:[200,0,0]};
+assert.deepEqual(fieldColor(-10,bands),bands.cold);assert.deepEqual(fieldColor(72.5,bands),bands.comfortable);
+assert.deepEqual(fieldColor(76.5,bands),bands.warm);assert.deepEqual(fieldColor(120,bands),bands.hot);
+assert.deepEqual(fieldColor(74.5,bands),[200,150,0]);
+const pixels=paintField(points,[-12,0,20,4],20,4,bands);
+assert.equal(pixels.length,320);assert.equal(pixels[3],0);assert.equal(pixels[79],255);
+console.log('Temperature field: needs two fresh placed sensors per level, stays within readings, and leaves far areas unknown');

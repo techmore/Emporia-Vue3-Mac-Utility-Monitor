@@ -5,6 +5,7 @@ import { sensorReading } from './sensors.js';
 import { renderMainsChart } from './mains-chart.js';
 import { levelsFor, visibleRoomIds, levelName } from './levels.js';
 import { roomTemperatures, historicalSensors, temperatureBand } from './temperatures.js';
+import { fieldLevels } from './temperature-field.js';
 
 const $ = id => document.getElementById(`home3d-${id}`);
 const format = (value, metric) => value == null ? 'Unknown' : metric === 'temperature_f' ? `${value.toFixed(1)} °F` : metric === 'watts'
@@ -113,7 +114,17 @@ function renderState() {
     sensors.append(card);
   }
   editor.refreshSensors(state.sensors);
-  view?.update(displayedRooms, metric, format, displayedSensors);
+  const estimate=metric==='temperature_f' && $('temperature-field').checked;
+  $('temperature-field-note').hidden=!estimate;
+  if(estimate){
+    $('room-description').textContent='Cards show placed room sensors only. Colors on the plan are estimates.';
+    const drawn=fieldLevels(config.plan,displayedSensors);
+    const levels=levelsFor(config.plan).filter(level=>selectedLevel==='all' || level.id===selectedLevel);
+    const names=levels.filter(level=>drawn.has(level.id)).map(level=>level.name);
+    $('temperature-field-note').textContent=(names.length?`Estimated on ${names.join(', ')}. `:'No estimate to draw. ')
+      + 'It needs two placed sensors with fresh readings on the same floor. Walls and doors are ignored, and areas over 8 meters from a sensor stay neutral.';
+  }
+  view?.update(displayedRooms, metric, format, displayedSensors, null, estimate);
 }
 
 async function loadTemperatures() {
@@ -297,6 +308,7 @@ $('metric').addEventListener('change', () => {
   const url=new URL(location.href);url.searchParams.set('metric',$('metric').value);history.replaceState(null,'',url);
   renderState();if($('metric').value==='temperature_f' && !temperatureHistory)loadTemperatures();
 });
+$('temperature-field').addEventListener('change',()=>{if(state)renderState();});
 $('temperature-window').addEventListener('change',()=>{temperatureIndex=null;loadTemperatures();});
 $('temperature-time').addEventListener('input',()=>{temperatureIndex=Number($('temperature-time').value);renderState();});
 $('temperature-time').addEventListener('wheel',event=>{
