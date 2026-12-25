@@ -1,4 +1,4 @@
-//#region node_modules/three/build/three.core.js
+// node_modules/three/build/three.core.js
 var e, t, n, r, i, a, o = {
 	LEFT: 0,
 	MIDDLE: 1,
@@ -3665,7 +3665,7 @@ var gr = /*@__PURE__*/ new W(), _r = /*@__PURE__*/ new U(), vr = 0, yr = class e
 	}
 	raycast(e, t) {
 		let n = this.geometry, r = this.material, i = this.matrixWorld;
-		r !== void 0 && (n.boundingSphere === null && n.computeBoundingSphere(), Yr.copy(n.boundingSphere), Yr.applyMatrix4(i), Jr.copy(e.ray).recast(e.near), !(Yr.containsPoint(Jr.origin) === !1 && (Jr.intersectSphere(Yr, Xr) === null || Jr.origin.distanceToSquared(Xr) > (e.far - e.near) ** 2)) && (qr.copy(i).invert(), Jr.copy(e.ray).applyMatrix4(qr), (n.boundingBox === null || Jr.intersectsBox(n.boundingBox) !== !1) && this._computeIntersections(e, t, Jr)));
+		r !== void 0 && (n.boundingSphere === null && n.computeBoundingSphere(), Yr.copy(n.boundingSphere), Yr.applyMatrix4(i), Jr.copy(e.ray).recast(e.near), Yr.containsPoint(Jr.origin) === !1 && (Jr.intersectSphere(Yr, Xr) === null || Jr.origin.distanceToSquared(Xr) > (e.far - e.near) ** 2) || (qr.copy(i).invert(), Jr.copy(e.ray).applyMatrix4(qr), (n.boundingBox === null || Jr.intersectsBox(n.boundingBox) !== !1) && this._computeIntersections(e, t, Jr)));
 	}
 	_computeIntersections(e, t, n) {
 		let r, i = this.geometry, a = this.material, o = i.index, s = i.attributes.position, c = i.attributes.uv, l = i.attributes.uv1, u = i.attributes.normal, d = i.groups, f = i.drawRange;
@@ -5446,8 +5446,7 @@ function $a(e) {
 	throw Error(`THREE.TextureUtils: Unknown texture type ${e}.`);
 }
 typeof __THREE_DEVTOOLS__ < "u" && __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("register", { detail: { revision: "186" } })), typeof window < "u" && (window.__THREE__ ? B("WARNING: Multiple instances of Three.js being imported.") : window.__THREE__ = "186");
-//#endregion
-//#region node_modules/three/build/three.module.js
+// node_modules/three/build/three.module.js
 function eo() {
 	let e = null, t = !1, n = null, r = null;
 	function i(t, a) {
@@ -9588,7 +9587,7 @@ function il(e, t, n, r, i, a, o) {
 		let c = i.isWebGLCubeRenderTarget === !0;
 		if (n.bindFramebuffer(e.FRAMEBUFFER, t), !(i.depthTexture && i.depthTexture.isDepthTexture)) throw Error("THREE.WebGLTextures: renderTarget.depthTexture must be an instance of THREE.DepthTexture.");
 		let l = r.get(i.depthTexture);
-		if (l.__renderTarget = i, (!l.__webglTexture || i.depthTexture.image.width !== i.width || i.depthTexture.image.height !== i.height) && (i.depthTexture.image.width = i.width, i.depthTexture.image.height = i.height, i.depthTexture.needsUpdate = !0), c) {
+		if (l.__renderTarget = i, l.__webglTexture && i.depthTexture.image.width === i.width && i.depthTexture.image.height === i.height || (i.depthTexture.image.width = i.width, i.depthTexture.image.height = i.height, i.depthTexture.needsUpdate = !0), c) {
 			if (l.__webglInit === void 0 && (l.__webglInit = !0, i.depthTexture.addEventListener("dispose", M)), l.__webglTexture === void 0) {
 				l.__webglTexture = e.createTexture(), n.bindTexture(e.TEXTURE_CUBE_MAP, l.__webglTexture), he(e.TEXTURE_CUBE_MAP, i.depthTexture);
 				let t = a.convert(i.depthTexture.format), r = a.convert(i.depthTexture.type), o;
@@ -11650,7 +11649,7 @@ var _l = class {
 	}
 };
 function kl(e) {
-	this.enabled !== !1 && (this._pointers.length === 0 && (this.domElement.setPointerCapture(e.pointerId), this.domElement.ownerDocument.addEventListener("pointermove", this._onPointerMove), this.domElement.ownerDocument.addEventListener("pointerup", this._onPointerUp)), !this._isTrackingPointer(e) && (this._addPointer(e), e.pointerType === "touch" ? this._onTouchStart(e) : this._onMouseDown(e), this._cursorStyle === "grab" && (this.domElement.style.cursor = "grabbing")));
+	this.enabled !== !1 && (this._pointers.length === 0 && (this.domElement.setPointerCapture(e.pointerId), this.domElement.ownerDocument.addEventListener("pointermove", this._onPointerMove), this.domElement.ownerDocument.addEventListener("pointerup", this._onPointerUp)), this._isTrackingPointer(e) || (this._addPointer(e), e.pointerType === "touch" ? this._onTouchStart(e) : this._onMouseDown(e), this._cursorStyle === "grab" && (this.domElement.style.cursor = "grabbing")));
 }
 function Al(e) {
 	this.enabled !== !1 && (e.pointerType === "touch" ? this._onTouchMove(e) : this._onMouseMove(e));
@@ -11799,8 +11798,7 @@ function Bl(e) {
 		capture: !0
 	}));
 }
-//#endregion
-//#region node_modules/three/examples/jsm/utils/BufferGeometryUtils.js
+// node_modules/three/examples/jsm/utils/BufferGeometryUtils.js
 function Vl(e, t = !1) {
 	let n = e[0].index !== null, r = new Set(Object.keys(e[0].attributes)), i = new Set(Object.keys(e[0].morphAttributes)), a = {}, o = {}, s = e[0].morphTargetsRelative, c = new Pr(), l = 0;
 	for (let u = 0; u < e.length; ++u) {
@@ -11877,8 +11875,7 @@ function Hl(e) {
 	}
 	return i !== void 0 && (s.gpuType = i), s;
 }
-//#endregion
-//#region vendor/config.js
+// vendor/config.js
 var Ul = [
 	"ceiling",
 	"pendant",
@@ -11959,8 +11956,7 @@ function Jl(e) {
 		}
 	};
 }
-//#endregion
-//#region node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js
+// node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js
 var Yl = new W();
 function Xl(e, t, n, r, i, a) {
 	let o = 2 * Math.PI * i / 4, s = Math.max(a - 2 * i, 0), c = Math.PI / 4;
@@ -12095,8 +12091,7 @@ function lu(e, t) {
 	let a = new ii(n, cu(t));
 	return a.receiveShadow = !0, a;
 }
-//#endregion
-//#region vendor/three/house.js
+// vendor/three/house.js
 var uu = .2, du = .1, fu = .14, pu = 1e-4, mu = (e) => Math.round(e * 1e3);
 function hu(e) {
 	let t = /* @__PURE__ */ new Map(), n = (e, n) => {
@@ -12242,8 +12237,7 @@ function gu(e, t) {
 		floors: r
 	};
 }
-//#endregion
-//#region vendor/three/furniture.js
+// vendor/three/furniture.js
 var _u = "#a98459", vu = "#5a4334", yu = "#eceae5", bu = "#1b1c21", xu = "#9a9fa8", Su = (...e) => {
 	let t = new Mn();
 	return t.add(...e.flat().filter(Boolean)), t;
@@ -12455,8 +12449,7 @@ function ku(e) {
 	}
 	return t;
 }
-//#endregion
-//#region src/sensors.js
+// src/sensors.js
 var Au = (e) => JSON.stringify([e.source, e.sensor_id]);
 function ju(e) {
 	let t = e.metrics || {}, n = [];
@@ -12468,8 +12461,7 @@ function ju(e) {
 	]) Number.isFinite(t[e]) && n.push(`${t[e].toFixed(1)} ${r}`);
 	return n.join(" · ") || "No recorded values";
 }
-//#endregion
-//#region src/levels.js
+// src/levels.js
 function Mu(e) {
 	return (e.levels || [{
 		id: "first",
@@ -12554,8 +12546,7 @@ function Ru(e, t, n = []) {
 	}
 	return u;
 }
-//#endregion
-//#region src/barn-roof.js
+// src/barn-roof.js
 function zu(e, t) {
 	let { minX: n, maxX: r, minZ: i, maxZ: a } = e, o = a - i >= r - n, s = o ? r - n : a - i, c = Math.max(.6, Math.min(2.5, s * .3)), l = (e) => (o ? [
 		n,
@@ -12636,8 +12627,7 @@ function Bu(e, t) {
 		opacity: .75
 	}))), r;
 }
-//#endregion
-//#region src/temperatures.js
+// src/temperatures.js
 function Vu(e) {
 	return Number.isFinite(e) ? e < 70 ? "cold" : e <= 75 ? "comfortable" : e < 78 ? "warm" : "hot" : null;
 }
@@ -12660,8 +12650,7 @@ function Uu(e, t) {
 		metrics: { temperature_f: n.values[t] ?? null }
 	}));
 }
-//#endregion
-//#region src/temperature-field.js
+// src/temperature-field.js
 var Wu = 2.6, Gu = .18;
 function Ku(e, t) {
 	let n = /* @__PURE__ */ new Map();
@@ -12712,8 +12701,7 @@ function Xu(e, t, n, r, i) {
 	}
 	return a;
 }
-//#endregion
-//#region src/temperature-display.js
+// src/temperature-display.js
 function Zu(e, t, n, r = null) {
 	if (r) return Qu(e, t, n, r);
 	let i = [];
@@ -12775,7 +12763,7 @@ function $u(e, t, n = 100, r = 24) {
 		let t = i[e], n = i[e + 1];
 		if (!Number.isFinite(t.value) || !Number.isFinite(t.time)) continue;
 		if (!n || !Number.isFinite(n.value) || !Number.isFinite(n.time)) {
-			(!e || !Number.isFinite(i[e - 1].value)) && _.push({
+			e && Number.isFinite(i[e - 1].value) || _.push({
 				x: f(t.time),
 				y: p(t.value),
 				band: h(t.value)
@@ -12821,8 +12809,7 @@ function ed(e, t, n, r = 100) {
 	let c = document.createElement("small");
 	c.textContent = `24h${Date.now() / 1e3 - (t.fetched_at || 0) > 600 ? " · cached" : ""} · ${a.min.toFixed(1)}–${a.max.toFixed(1)}°F`, o.append(s, c), o.title = "Recorded online collector observations; gaps are unknown", e.append(o);
 }
-//#endregion
-//#region src/view.js
+// src/view.js
 var td = .5, nd = (e, t) => td * (e ? .55 + .45 * t : 1);
 function rd(e, t, n, r, i = {}) {
 	let a = Mu(n), o = Jl(n), s = getComputedStyle(e), c = new _l({
@@ -13194,8 +13181,7 @@ function rd(e, t, n, r, i = {}) {
 		}
 	};
 }
-//#endregion
-//#region src/plan-edit.js
+// src/plan-edit.js
 var id = (e) => Math.round(e * 4) / 4, ad = (e) => Math.max(-100, Math.min(100, id(e)));
 function od(e, t, n, r, i) {
 	let a = e[t][n];
@@ -13250,8 +13236,7 @@ function fd(e) {
 	}, r = [];
 	return t[e.type] != null && r.push(["width", e.width ?? t[e.type]]), n[e.type] != null && r.push(["height", e.height ?? n[e.type]]), r;
 }
-//#endregion
-//#region src/editor.js
+// src/editor.js
 var pd = "http://www.w3.org/2000/svg", md = [
 	"rug",
 	"sofa",
@@ -13717,8 +13702,7 @@ function _d(e, { onSave: t, onDirty: n }) {
 		}
 	};
 }
-//#endregion
-//#region src/mains-chart.js
+// src/mains-chart.js
 var vd = 960, yd = 270, bd = 64, xd = 18, Sd = [
 	"Main",
 	"Mains_A",
@@ -13824,8 +13808,7 @@ function Td(e, t) {
 		f(Math.max(0, Math.min(1439, Math.round((n - bd) / 876 * 1440))));
 	}), f(Number(u.value)), e.append(n("small", `Window: ${c(0).toLocaleString()} – ${new Date(t.end).toLocaleString()}. Recorded history remains visible if the live feed disconnects.`));
 }
-//#endregion
-//#region src/main.js
+// src/main.js
 var Q = (e) => document.getElementById(`home3d-${e}`), Ed = (e, t) => e == null ? "Unknown" : t === "temperature_f" ? `${e.toFixed(1)} °F` : t === "watts" ? `${Math.round(e).toLocaleString()} W` : t === "kwh_24h" ? `${e.toFixed(2)} kWh` : `$${e.toFixed(2)}`, Dd, $, Od, kd, Ad = !1, jd = !1, Md = !1, Nd, Pd = 0, Fd = !1, Id = new URLSearchParams(location.search).get("level") || "", Ld = null, Rd = null, zd = null, Bd = 0;
 new URLSearchParams(location.search).get("metric") === "temperature_f" && (Q("metric").value = "temperature_f");
 var Vd = document.getElementById("home3d-editor"), Hd = _d(Vd, {
@@ -14087,4 +14070,3 @@ async function rf() {
 	kd = setInterval($d, 3e4);
 }
 rf();
-//#endregion
