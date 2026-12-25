@@ -323,6 +323,14 @@ hue: blue below 70°F, yellow 70–75°F inclusive, amber above 75°F to below 7
 and red at 78°F or above. Unmeasured/stale rooms remain neutral; readings are not
 copied into neighboring bedrooms. Multiple fresh room sensors use their mean.
 
+**Estimate between sensors** is off by default. It replaces the room hues on a floor
+with a gradient computed by inverse distance weighting from that floor's placed
+sensors. It needs at least two with fresh readings; other floors keep their room hues.
+Colors blend between the legend's bands. The gradient is an estimate, not a measurement:
+it ignores walls and doors, and areas over 8 meters from every sensor stay neutral. It
+also follows the Look back slider. Room cards, sensor cards and the native dropdown
+still show recorded readings only. The method comes from techmore/house-twin (MIT).
+
 The Look back slider (also mouse-wheel scrollable) selects actual recorded
 observation buckets. Older/Newer page through 4-hour, 24-hour, 7-day or 30-day
 windows. Live temperatures returns to current observations. Empty/offline buckets

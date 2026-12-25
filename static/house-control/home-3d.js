@@ -11,7 +11,7 @@ var e, t, n, r, i, a, o = {
 	PAN: 1,
 	DOLLY_PAN: 2,
 	DOLLY_ROTATE: 3
-}, c = 1e3, l = 1001, u = 1002, d = 1003, f = 1004, p = 1005, m = 1006, h = 1007, g = 1008, _ = 1009, v = 1010, y = 1011, b = 1012, x = 1013, S = 1014, C = 1015, w = 1016, T = 1017, E = 1018, D = 1020, O = 35902, k = 35899, A = 1021, j = 1022, ee = 1023, M = 1026, N = 1027, P = 1028, te = 1029, ne = 1030, re = 1031, ie = 1033, ae = 33776, oe = 33777, se = 33778, ce = 33779, F = 35840, le = 35841, ue = 35842, de = 35843, fe = 36196, pe = 37492, me = 37496, he = 37488, ge = 37489, _e = 37490, ve = 37491, ye = 37808, be = 37809, xe = 37810, Se = 37811, Ce = 37812, we = 37813, Te = 37814, Ee = 37815, De = 37816, Oe = 37817, ke = 37818, Ae = 37819, je = 37820, Me = 37821, I = 36492, Ne = 36494, Pe = 36495, Fe = 36283, L = 36284, Ie = 36285, R = 36286, z = 2300, Le = 2301, Re = 2302, ze = 2303, Be = 2400, Ve = 2401, He = 2402, Ue = 3200, We = "srgb", Ge = "srgb-linear", Ke = "linear", qe = "srgb", Je = 7680, Ye = 35044, Xe = 2e3;
+}, c = 1e3, l = 1001, u = 1002, d = 1003, f = 1004, p = 1005, m = 1006, h = 1007, g = 1008, _ = 1009, v = 1010, y = 1011, b = 1012, x = 1013, S = 1014, C = 1015, w = 1016, T = 1017, E = 1018, D = 1020, O = 35902, k = 35899, A = 1021, j = 1022, M = 1023, N = 1026, ee = 1027, P = 1028, te = 1029, ne = 1030, re = 1031, ie = 1033, ae = 33776, oe = 33777, se = 33778, ce = 33779, F = 35840, le = 35841, ue = 35842, de = 35843, fe = 36196, pe = 37492, me = 37496, he = 37488, ge = 37489, _e = 37490, ve = 37491, ye = 37808, be = 37809, xe = 37810, Se = 37811, Ce = 37812, we = 37813, Te = 37814, Ee = 37815, De = 37816, Oe = 37817, ke = 37818, Ae = 37819, je = 37820, Me = 37821, I = 36492, Ne = 36494, Pe = 36495, Fe = 36283, L = 36284, Ie = 36285, R = 36286, z = 2300, Le = 2301, Re = 2302, ze = 2303, Be = 2400, Ve = 2401, He = 2402, Ue = 3200, We = "srgb", Ge = "srgb-linear", Ke = "linear", qe = "srgb", Je = 7680, Ye = 35044, Xe = 2e3;
 function Ze(e) {
 	for (let t = e.length - 1; t >= 0; --t) if (e[t] >= 65535) return !0;
 	return !1;
@@ -1153,7 +1153,7 @@ function Jt(e) {
 	} : (B("Texture: Unable to serialize Texture."), {});
 }
 var Yt = 0, Xt = /*@__PURE__*/ new W(), Zt = class e extends st {
-	constructor(t = e.DEFAULT_IMAGE, n = e.DEFAULT_MAPPING, r = l, i = l, a = m, o = g, s = ee, c = _, u = e.DEFAULT_ANISOTROPY, d = "") {
+	constructor(t = e.DEFAULT_IMAGE, n = e.DEFAULT_MAPPING, r = l, i = l, a = m, o = g, s = M, c = _, u = e.DEFAULT_ANISOTROPY, d = "") {
 		super(), this.isTexture = !0, Object.defineProperty(this, "id", { value: Yt++ }), this.uuid = ft(), this.name = "", this.source = new qt(t), this.mipmaps = [], this.mapping = n, this.channel = 0, this.wrapS = r, this.wrapT = i, this.magFilter = a, this.minFilter = o, this.anisotropy = u, this.format = s, this.internalFormat = null, this.type = c, this.offset = new U(0, 0), this.repeat = new U(1, 1), this.center = new U(0, 0), this.rotation = 0, this.matrixAutoUpdate = !0, this.matrix = new G(), this.generateMipmaps = !0, this.premultiplyAlpha = !1, this.flipY = !0, this.unpackAlignment = 4, this.colorSpace = d, this.userData = {}, this.updateRanges = [], this.version = 0, this.onUpdate = null, this.renderTarget = null, this.isRenderTargetTexture = !1, this.isArrayTexture = !!(t && t.depth && t.depth > 1), this.pmremVersion = 0, this.normalized = !1;
 	}
 	get width() {
@@ -1670,8 +1670,8 @@ var Qt = (class e {
 		return this.multiplyMatrices(e, this);
 	}
 	multiplyMatrices(e, t) {
-		let n = e.elements, r = t.elements, i = this.elements, a = n[0], o = n[4], s = n[8], c = n[12], l = n[1], u = n[5], d = n[9], f = n[13], p = n[2], m = n[6], h = n[10], g = n[14], _ = n[3], v = n[7], y = n[11], b = n[15], x = r[0], S = r[4], C = r[8], w = r[12], T = r[1], E = r[5], D = r[9], O = r[13], k = r[2], A = r[6], j = r[10], ee = r[14], M = r[3], N = r[7], P = r[11], te = r[15];
-		return i[0] = a * x + o * T + s * k + c * M, i[4] = a * S + o * E + s * A + c * N, i[8] = a * C + o * D + s * j + c * P, i[12] = a * w + o * O + s * ee + c * te, i[1] = l * x + u * T + d * k + f * M, i[5] = l * S + u * E + d * A + f * N, i[9] = l * C + u * D + d * j + f * P, i[13] = l * w + u * O + d * ee + f * te, i[2] = p * x + m * T + h * k + g * M, i[6] = p * S + m * E + h * A + g * N, i[10] = p * C + m * D + h * j + g * P, i[14] = p * w + m * O + h * ee + g * te, i[3] = _ * x + v * T + y * k + b * M, i[7] = _ * S + v * E + y * A + b * N, i[11] = _ * C + v * D + y * j + b * P, i[15] = _ * w + v * O + y * ee + b * te, this;
+		let n = e.elements, r = t.elements, i = this.elements, a = n[0], o = n[4], s = n[8], c = n[12], l = n[1], u = n[5], d = n[9], f = n[13], p = n[2], m = n[6], h = n[10], g = n[14], _ = n[3], v = n[7], y = n[11], b = n[15], x = r[0], S = r[4], C = r[8], w = r[12], T = r[1], E = r[5], D = r[9], O = r[13], k = r[2], A = r[6], j = r[10], M = r[14], N = r[3], ee = r[7], P = r[11], te = r[15];
+		return i[0] = a * x + o * T + s * k + c * N, i[4] = a * S + o * E + s * A + c * ee, i[8] = a * C + o * D + s * j + c * P, i[12] = a * w + o * O + s * M + c * te, i[1] = l * x + u * T + d * k + f * N, i[5] = l * S + u * E + d * A + f * ee, i[9] = l * C + u * D + d * j + f * P, i[13] = l * w + u * O + d * M + f * te, i[2] = p * x + m * T + h * k + g * N, i[6] = p * S + m * E + h * A + g * ee, i[10] = p * C + m * D + h * j + g * P, i[14] = p * w + m * O + h * M + g * te, i[3] = _ * x + v * T + y * k + b * N, i[7] = _ * S + v * E + y * A + b * ee, i[11] = _ * C + v * D + y * j + b * P, i[15] = _ * w + v * O + y * M + b * te, this;
 	}
 	multiplyScalar(e) {
 		let t = this.elements;
@@ -3599,15 +3599,15 @@ var gr = /*@__PURE__*/ new W(), _r = /*@__PURE__*/ new U(), vr = 0, yr = class e
 		return this.intersectBox(e, Vr) !== null;
 	}
 	intersectTriangle(e, t, n, r, i) {
-		let a = this.origin, o = this.direction, s = o.x, c = o.y, l = o.z, u = e.x - a.x, d = e.y - a.y, f = e.z - a.z, p = t.x - a.x, m = t.y - a.y, h = t.z - a.z, g = n.x - a.x, _ = n.y - a.y, v = n.z - a.z, y = Math.abs(s), b = Math.abs(c), x = Math.abs(l), S, C, w, T, E, D, O, k, A, j, ee, M;
-		if (y >= b && y >= x ? (w = s, D = u, A = p, M = g, s >= 0 ? (S = c, C = l, T = d, E = f, O = m, k = h, j = _, ee = v) : (S = l, C = c, T = f, E = d, O = h, k = m, j = v, ee = _)) : b >= x ? (w = c, D = d, A = m, M = _, c >= 0 ? (S = l, C = s, T = f, E = u, O = h, k = p, j = v, ee = g) : (S = s, C = l, T = u, E = f, O = p, k = h, j = g, ee = v)) : (w = l, D = f, A = h, M = v, l >= 0 ? (S = s, C = c, T = u, E = d, O = p, k = m, j = g, ee = _) : (S = c, C = s, T = d, E = u, O = m, k = p, j = _, ee = g)), w === 0) return null;
-		let N = S / w, P = C / w, te = 1 / w, ne = T - N * D, re = E - P * D, ie = O - N * A, ae = k - P * A, oe = j - N * M, se = ee - P * M, ce = oe * ae - se * ie, F = ne * se - re * oe, le = ie * re - ae * ne;
+		let a = this.origin, o = this.direction, s = o.x, c = o.y, l = o.z, u = e.x - a.x, d = e.y - a.y, f = e.z - a.z, p = t.x - a.x, m = t.y - a.y, h = t.z - a.z, g = n.x - a.x, _ = n.y - a.y, v = n.z - a.z, y = Math.abs(s), b = Math.abs(c), x = Math.abs(l), S, C, w, T, E, D, O, k, A, j, M, N;
+		if (y >= b && y >= x ? (w = s, D = u, A = p, N = g, s >= 0 ? (S = c, C = l, T = d, E = f, O = m, k = h, j = _, M = v) : (S = l, C = c, T = f, E = d, O = h, k = m, j = v, M = _)) : b >= x ? (w = c, D = d, A = m, N = _, c >= 0 ? (S = l, C = s, T = f, E = u, O = h, k = p, j = v, M = g) : (S = s, C = l, T = u, E = f, O = p, k = h, j = g, M = v)) : (w = l, D = f, A = h, N = v, l >= 0 ? (S = s, C = c, T = u, E = d, O = p, k = m, j = g, M = _) : (S = c, C = s, T = d, E = u, O = m, k = p, j = _, M = g)), w === 0) return null;
+		let ee = S / w, P = C / w, te = 1 / w, ne = T - ee * D, re = E - P * D, ie = O - ee * A, ae = k - P * A, oe = j - ee * N, se = M - P * N, ce = oe * ae - se * ie, F = ne * se - re * oe, le = ie * re - ae * ne;
 		if (r) {
 			if (ce < 0 || F < 0 || le < 0) return null;
 		} else if ((ce < 0 || F < 0 || le < 0) && (ce > 0 || F > 0 || le > 0)) return null;
 		let ue = ce + F + le;
 		if (ue === 0) return null;
-		let de = te * (ce * D + F * A + le * M);
+		let de = te * (ce * D + F * A + le * N);
 		return (ue > 0 ? de < 0 : de > 0) ? null : this.at(de / ue, i);
 	}
 	applyMatrix4(e) {
@@ -3908,7 +3908,7 @@ var Si = /*@__PURE__*/ new W(), Ci = /*@__PURE__*/ new W(), wi = class extends b
 		super(e, t, n, r, i, a, o, s, c), this.isCanvasTexture = !0, this.needsUpdate = !0;
 	}
 }, Di = class extends Zt {
-	constructor(e, t, n = S, r, i, a, o = d, s = d, c, l = M, u = 1) {
+	constructor(e, t, n = S, r, i, a, o = d, s = d, c, l = N, u = 1) {
 		if (l !== 1026 && l !== 1027) throw Error("THREE.DepthTexture: format must be either THREE.DepthFormat or THREE.DepthStencilFormat");
 		super({
 			width: e,
@@ -3924,7 +3924,7 @@ var Si = /*@__PURE__*/ new W(), Ci = /*@__PURE__*/ new W(), wi = class extends b
 		return t.compareFunction = this.compareFunction, t;
 	}
 }, Oi = class extends Di {
-	constructor(e, t = S, n = 301, r, i, a = d, o = d, s, c = M) {
+	constructor(e, t = S, n = 301, r, i, a = d, o = d, s, c = N) {
 		let l = {
 			width: e,
 			height: e,
@@ -5372,7 +5372,7 @@ function Qa(e, t, n, r) {
 		case ne: return e * t * 2 / i.components * i.byteLength;
 		case re: return e * t * 2 / i.components * i.byteLength;
 		case j: return e * t * 3 / i.components * i.byteLength;
-		case ee: return e * t * 4 / i.components * i.byteLength;
+		case M: return e * t * 4 / i.components * i.byteLength;
 		case ie: return e * t * 4 / i.components * i.byteLength;
 		case ae:
 		case oe: return Math.floor((e + 3) / 4) * Math.floor((t + 3) / 4) * 8;
@@ -6571,7 +6571,7 @@ var fo = 4, po = 6, mo = 20, ho = 256, go = /*@__PURE__*/ new Da(), _o = /*@__PU
 			minFilter: m,
 			generateMipmaps: !1,
 			type: w,
-			format: ee,
+			format: M,
 			colorSpace: Ge,
 			depthBuffer: !1
 		}, r = Eo(e, t, n);
@@ -8109,7 +8109,7 @@ function Ic(e, t, n, r, i, a) {
 			let e = s.getVertexShaderStage(i), t = s.getFragmentShaderStage(i);
 			s.update(i, e, t), k = e.id, A = t.id;
 		}
-		let j = e.getRenderTarget(), ee = e.state.buffers.depth.getReversed(), M = h.isInstancedMesh === !0, N = h.isBatchedMesh === !0, P = !!i.map, te = !!i.matcap, ne = !!x, re = !!i.aoMap, ie = !!i.lightMap, ae = !!i.bumpMap && i.wireframe === !1, oe = !!i.normalMap, se = !!i.displacementMap, ce = !!i.emissiveMap, F = !!i.metalnessMap, le = !!i.roughnessMap, ue = i.anisotropy > 0, de = i.clearcoat > 0, fe = i.dispersion > 0, pe = i.retroreflectivity > 0, me = i.iridescence > 0, he = i.sheen > 0, ge = i.transmission > 0, _e = ue && !!i.anisotropyMap, ve = de && !!i.clearcoatMap, ye = de && !!i.clearcoatNormalMap, be = de && !!i.clearcoatRoughnessMap, xe = me && !!i.iridescenceMap, Se = me && !!i.iridescenceThicknessMap, Ce = he && !!i.sheenColorMap, we = he && !!i.sheenRoughnessMap, Te = !!i.specularMap, Ee = !!i.specularColorMap, De = !!i.specularIntensityMap, Oe = ge && !!i.transmissionMap, ke = ge && !!i.thicknessMap, Ae = !!i.gradientMap, je = !!i.alphaMap, Me = i.alphaTest > 0, I = !!i.alphaHash, Ne = !!i.extensions, Pe = 0;
+		let j = e.getRenderTarget(), M = e.state.buffers.depth.getReversed(), N = h.isInstancedMesh === !0, ee = h.isBatchedMesh === !0, P = !!i.map, te = !!i.matcap, ne = !!x, re = !!i.aoMap, ie = !!i.lightMap, ae = !!i.bumpMap && i.wireframe === !1, oe = !!i.normalMap, se = !!i.displacementMap, ce = !!i.emissiveMap, F = !!i.metalnessMap, le = !!i.roughnessMap, ue = i.anisotropy > 0, de = i.clearcoat > 0, fe = i.dispersion > 0, pe = i.retroreflectivity > 0, me = i.iridescence > 0, he = i.sheen > 0, ge = i.transmission > 0, _e = ue && !!i.anisotropyMap, ve = de && !!i.clearcoatMap, ye = de && !!i.clearcoatNormalMap, be = de && !!i.clearcoatRoughnessMap, xe = me && !!i.iridescenceMap, Se = me && !!i.iridescenceThicknessMap, Ce = he && !!i.sheenColorMap, we = he && !!i.sheenRoughnessMap, Te = !!i.specularMap, Ee = !!i.specularColorMap, De = !!i.specularIntensityMap, Oe = ge && !!i.transmissionMap, ke = ge && !!i.thicknessMap, Ae = !!i.gradientMap, je = !!i.alphaMap, Me = i.alphaTest > 0, I = !!i.alphaHash, Ne = !!i.extensions, Pe = 0;
 		i.toneMapped && (j === null || j.isXRRenderTarget === !0) && (Pe = e.toneMapping);
 		let Fe = {
 			shaderID: C,
@@ -8123,11 +8123,11 @@ function Ic(e, t, n, r, i, a) {
 			isRawShaderMaterial: i.isRawShaderMaterial === !0,
 			glslVersion: i.glslVersion,
 			precision: f,
-			batching: N,
-			batchingColor: N && h._colorsTexture !== null,
-			instancing: M,
-			instancingColor: M && h.instanceColor !== null,
-			instancingMorph: M && h.morphTexture !== null,
+			batching: ee,
+			batchingColor: ee && h._colorsTexture !== null,
+			instancing: N,
+			instancingColor: N && h.instanceColor !== null,
+			instancingMorph: N && h.morphTexture !== null,
 			outputColorSpace: j === null ? e.outputColorSpace : j.isXRRenderTarget === !0 ? j.texture.colorSpace : Vt.workingColorSpace,
 			alphaToCoverage: !!i.alphaToCoverage,
 			map: P,
@@ -8206,7 +8206,7 @@ function Ic(e, t, n, r, i, a) {
 			flatShading: i.wireframe === !1 && (i.flatShading === !0 || v.attributes.normal === void 0 && oe === !1 && (i.isMeshLambertMaterial || i.isMeshPhongMaterial || i.isMeshStandardMaterial || i.isMeshPhysicalMaterial)),
 			sizeAttenuation: i.sizeAttenuation === !0,
 			logarithmicDepthBuffer: d,
-			reversedDepthBuffer: ee,
+			reversedDepthBuffer: M,
 			skinning: h.isSkinnedMesh === !0,
 			hasPositionAttribute: v.attributes.position !== void 0,
 			morphTargets: v.morphAttributes.position !== void 0,
@@ -8243,7 +8243,7 @@ function Ic(e, t, n, r, i, a) {
 			depthPacking: i.depthPacking || 0,
 			index0AttributeName: i.index0AttributeName,
 			extensionClipCullDistance: Ne && i.extensions.clipCullDistance === !0 && n.has("WEBGL_clip_cull_distance"),
-			extensionMultiDraw: (Ne && i.extensions.multiDraw === !0 || N) && n.has("WEBGL_multi_draw"),
+			extensionMultiDraw: (Ne && i.extensions.multiDraw === !0 || ee) && n.has("WEBGL_multi_draw"),
 			rendererExtensionParallelShaderCompile: n.has("KHR_parallel_shader_compile"),
 			customProgramCacheKey: i.customProgramCacheKey()
 		};
@@ -8753,8 +8753,8 @@ function nl(e, t, n) {
 						minFilter: m,
 						magFilter: m,
 						generateMipmaps: !1
-					}), f.map.texture.name = l.name + ".shadowMap", f.map.depthTexture = new Di(i.x, i.y, C), f.map.depthTexture.name = l.name + ".shadowMapDepth", f.map.depthTexture.format = M, f.map.depthTexture.compareFunction = null, f.map.depthTexture.minFilter = d, f.map.depthTexture.magFilter = d;
-				} else l.isPointLight ? (f.map = new No(i.x), f.map.depthTexture = new Oi(i.x, S)) : (f.map = new en(i.x, i.y), f.map.depthTexture = new Di(i.x, i.y, S)), f.map.depthTexture.name = l.name + ".shadowMap", f.map.depthTexture.format = M, this.type === 1 ? (f.map.depthTexture.compareFunction = _ ? 518 : 515, f.map.depthTexture.minFilter = m, f.map.depthTexture.magFilter = m) : (f.map.depthTexture.compareFunction = null, f.map.depthTexture.minFilter = d, f.map.depthTexture.magFilter = d);
+					}), f.map.texture.name = l.name + ".shadowMap", f.map.depthTexture = new Di(i.x, i.y, C), f.map.depthTexture.name = l.name + ".shadowMapDepth", f.map.depthTexture.format = N, f.map.depthTexture.compareFunction = null, f.map.depthTexture.minFilter = d, f.map.depthTexture.magFilter = d;
+				} else l.isPointLight ? (f.map = new No(i.x), f.map.depthTexture = new Oi(i.x, S)) : (f.map = new en(i.x, i.y), f.map.depthTexture = new Di(i.x, i.y, S)), f.map.depthTexture.name = l.name + ".shadowMap", f.map.depthTexture.format = N, this.type === 1 ? (f.map.depthTexture.compareFunction = _ ? 518 : 515, f.map.depthTexture.minFilter = m, f.map.depthTexture.magFilter = m) : (f.map.depthTexture.compareFunction = null, f.map.depthTexture.minFilter = d, f.map.depthTexture.magFilter = d);
 				f.camera.updateProjectionMatrix();
 			}
 			f.map.isWebGLCubeRenderTarget !== !0 && (f.map.width !== i.x || f.map.height !== i.y) && f.map.setSize(i.x, i.y);
@@ -8937,8 +8937,8 @@ function rl(e, t) {
 			}
 		};
 	}
-	let a = new n(), o = new r(), s = new i(), c = /* @__PURE__ */ new WeakMap(), l = /* @__PURE__ */ new WeakMap(), u = {}, d = {}, f = {}, p = /* @__PURE__ */ new WeakMap(), m = [], h = null, g = !1, _ = null, v = null, y = null, b = null, x = null, S = null, C = null, w = new K(0, 0, 0), T = 0, E = !1, D = null, O = null, k = null, A = null, j = null, ee = e.getParameter(e.MAX_COMBINED_TEXTURE_IMAGE_UNITS), M = !1, N = 0, P = e.getParameter(e.VERSION);
-	P.indexOf("WebGL") === -1 ? P.indexOf("OpenGL ES") !== -1 && (N = parseFloat(/^OpenGL ES (\d)/.exec(P)[1]), M = N >= 2) : (N = parseFloat(/^WebGL (\d)/.exec(P)[1]), M = N >= 1);
+	let a = new n(), o = new r(), s = new i(), c = /* @__PURE__ */ new WeakMap(), l = /* @__PURE__ */ new WeakMap(), u = {}, d = {}, f = {}, p = /* @__PURE__ */ new WeakMap(), m = [], h = null, g = !1, _ = null, v = null, y = null, b = null, x = null, S = null, C = null, w = new K(0, 0, 0), T = 0, E = !1, D = null, O = null, k = null, A = null, j = null, M = e.getParameter(e.MAX_COMBINED_TEXTURE_IMAGE_UNITS), N = !1, ee = 0, P = e.getParameter(e.VERSION);
+	P.indexOf("WebGL") === -1 ? P.indexOf("OpenGL ES") !== -1 && (ee = parseFloat(/^OpenGL ES (\d)/.exec(P)[1]), N = ee >= 2) : (ee = parseFloat(/^WebGL (\d)/.exec(P)[1]), N = ee >= 1);
 	let te = null, ne = {}, re = e.getParameter(e.SCISSOR_BOX), ie = e.getParameter(e.VIEWPORT), ae = new Qt().fromArray(re), oe = new Qt().fromArray(ie);
 	function se(t, n, r, i) {
 		let a = /* @__PURE__ */ new Uint8Array(4), o = e.createTexture();
@@ -9047,7 +9047,7 @@ function rl(e, t) {
 		t === 0 ? le(e.CULL_FACE) : (F(e.CULL_FACE), t !== O && (t === 1 ? e.cullFace(e.BACK) : t === 2 ? e.cullFace(e.FRONT) : e.cullFace(e.FRONT_AND_BACK))), O = t;
 	}
 	function ye(t) {
-		t !== k && (M && e.lineWidth(t), k = t);
+		t !== k && (N && e.lineWidth(t), k = t);
 	}
 	function be(t, n, r) {
 		t ? (F(e.POLYGON_OFFSET_FILL), (A !== n || j !== r) && (A = n, j = r, o.getReversed() && (n = -n), e.polygonOffset(n, r))) : le(e.POLYGON_OFFSET_FILL);
@@ -9056,10 +9056,10 @@ function rl(e, t) {
 		t ? F(e.SCISSOR_TEST) : le(e.SCISSOR_TEST);
 	}
 	function Se(t) {
-		t === void 0 && (t = e.TEXTURE0 + ee - 1), te !== t && (e.activeTexture(t), te = t);
+		t === void 0 && (t = e.TEXTURE0 + M - 1), te !== t && (e.activeTexture(t), te = t);
 	}
 	function Ce(t, n, r) {
-		r === void 0 && (r = te === null ? e.TEXTURE0 + ee - 1 : te);
+		r === void 0 && (r = te === null ? e.TEXTURE0 + M - 1 : te);
 		let i = ne[r];
 		i === void 0 && (i = {
 			type: void 0,
@@ -9256,13 +9256,13 @@ function il(e, t, n, r, i, a, o) {
 	function j(e, t) {
 		return E(e) === !0 || e.isFramebufferTexture && e.minFilter !== 1003 && e.minFilter !== 1006 ? Math.log2(Math.max(t.width, t.height)) + 1 : e.mipmaps !== void 0 && e.mipmaps.length > 0 ? e.mipmaps.length : e.isCompressedTexture && Array.isArray(e.image) ? t.mipmaps.length : 1;
 	}
-	function ee(e) {
-		let t = e.target;
-		t.removeEventListener("dispose", ee), P(t), t.isVideoTexture && y.delete(t), t.isHTMLTexture && b.delete(t);
-	}
 	function M(e) {
 		let t = e.target;
-		t.removeEventListener("dispose", M), ne(t);
+		t.removeEventListener("dispose", M), P(t), t.isVideoTexture && y.delete(t), t.isHTMLTexture && b.delete(t);
+	}
+	function N(e) {
+		let t = e.target;
+		t.removeEventListener("dispose", N), ne(t);
 	}
 	function P(e) {
 		let t = r.get(e);
@@ -9375,7 +9375,7 @@ function il(e, t, n, r, i, a, o) {
 	}
 	function ge(t, n) {
 		let r = !1;
-		t.__webglInit === void 0 && (t.__webglInit = !0, n.addEventListener("dispose", ee));
+		t.__webglInit === void 0 && (t.__webglInit = !0, n.addEventListener("dispose", M));
 		let i = n.source, a = S.get(i);
 		a === void 0 && (a = {}, S.set(i, a));
 		let s = ce(n);
@@ -9429,7 +9429,7 @@ function il(e, t, n, r, i, a, o) {
 			let r = a.convert(o.format, o.colorSpace), f = a.convert(o.type), p = k(o.internalFormat, r, f, o.normalized, o.colorSpace, o.isVideoTexture);
 			he(c, o);
 			let m, h = o.mipmaps, g = o.isVideoTexture !== !0, _ = d.__version === void 0 || l === !0, v = u.dataReady, y = j(o, t);
-			if (o.isDepthTexture) p = A(o.format === N, o.type), _ && (g ? n.texStorage2D(e.TEXTURE_2D, 1, p, t.width, t.height) : n.texImage2D(e.TEXTURE_2D, 0, p, t.width, t.height, 0, r, f, null));
+			if (o.isDepthTexture) p = A(o.format === ee, o.type), _ && (g ? n.texStorage2D(e.TEXTURE_2D, 1, p, t.width, t.height) : n.texImage2D(e.TEXTURE_2D, 0, p, t.width, t.height, 0, r, f, null));
 			else if (o.isDataTexture) {
 				if (h.length > 0) {
 					g && _ && n.texStorage2D(e.TEXTURE_2D, y, p, h[0].width, h[0].height);
@@ -9589,7 +9589,7 @@ function il(e, t, n, r, i, a, o) {
 		if (n.bindFramebuffer(e.FRAMEBUFFER, t), !(i.depthTexture && i.depthTexture.isDepthTexture)) throw Error("THREE.WebGLTextures: renderTarget.depthTexture must be an instance of THREE.DepthTexture.");
 		let l = r.get(i.depthTexture);
 		if (l.__renderTarget = i, (!l.__webglTexture || i.depthTexture.image.width !== i.width || i.depthTexture.image.height !== i.height) && (i.depthTexture.image.width = i.width, i.depthTexture.image.height = i.height, i.depthTexture.needsUpdate = !0), c) {
-			if (l.__webglInit === void 0 && (l.__webglInit = !0, i.depthTexture.addEventListener("dispose", ee)), l.__webglTexture === void 0) {
+			if (l.__webglInit === void 0 && (l.__webglInit = !0, i.depthTexture.addEventListener("dispose", M)), l.__webglTexture === void 0) {
 				l.__webglTexture = e.createTexture(), n.bindTexture(e.TEXTURE_CUBE_MAP, l.__webglTexture), he(e.TEXTURE_CUBE_MAP, i.depthTexture);
 				let t = a.convert(i.depthTexture.format), r = a.convert(i.depthTexture.type), o;
 				i.depthTexture.format === 1026 ? o = e.DEPTH_COMPONENT24 : i.depthTexture.format === 1027 && (o = e.DEPTH24_STENCIL8);
@@ -9642,7 +9642,7 @@ function il(e, t, n, r, i, a, o) {
 	}
 	function Ee(t) {
 		let i = t.texture, s = r.get(t), c = r.get(i);
-		t.addEventListener("dispose", M);
+		t.addEventListener("dispose", N);
 		let l = t.textures, u = t.isWebGLCubeRenderTarget === !0, d = l.length > 1;
 		if (d || (c.__webglTexture === void 0 && (c.__webglTexture = e.createTexture()), c.__version = i.version, o.memory.textures++), u) {
 			s.__webglFramebuffer = [];
@@ -9937,14 +9937,14 @@ var ol = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", sl = "
 			if (r = l, r !== null) {
 				if (y = e.getRenderTarget(), r.addEventListener("select", ne), r.addEventListener("selectstart", ne), r.addEventListener("selectend", ne), r.addEventListener("squeeze", ne), r.addEventListener("squeezestart", ne), r.addEventListener("squeezeend", ne), r.addEventListener("end", re), r.addEventListener("inputsourceschange", ie), v.xrCompatible !== !0 && await t.makeXRCompatible(), T = e.getPixelRatio(), e.getSize(w), m && "createProjectionLayer" in XRWebGLBinding.prototype) {
 					let n = null, a = null, o = null;
-					v.depth && (o = v.stencil ? t.DEPTH24_STENCIL8 : t.DEPTH_COMPONENT24, n = v.stencil ? N : M, a = v.stencil ? D : S);
+					v.depth && (o = v.stencil ? t.DEPTH24_STENCIL8 : t.DEPTH_COMPONENT24, n = v.stencil ? ee : N, a = v.stencil ? D : S);
 					let s = {
 						colorFormat: t.RGBA8,
 						depthFormat: o,
 						scaleFactor: i
 					};
 					u = this.getBinding(), d = u.createProjectionLayer(s), r.updateRenderState({ layers: [d] }), e.setPixelRatio(1), e.setSize(d.textureWidth, d.textureHeight, !1), b = new en(d.textureWidth, d.textureHeight, {
-						format: ee,
+						format: M,
 						type: _,
 						depthTexture: new Di(d.textureWidth, d.textureHeight, a, void 0, void 0, void 0, void 0, void 0, void 0, n),
 						stencilBuffer: v.stencil,
@@ -9964,7 +9964,7 @@ var ol = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", sl = "
 						framebufferScaleFactor: i
 					};
 					f = new XRWebGLLayer(r, t, n), r.updateRenderState({ baseLayer: f }), e.setPixelRatio(1), e.setSize(f.framebufferWidth, f.framebufferHeight, !1), b = new en(f.framebufferWidth, f.framebufferHeight, {
-						format: ee,
+						format: M,
 						type: _,
 						colorSpace: e.outputColorSpace,
 						stencilBuffer: v.stencil,
@@ -10787,13 +10787,13 @@ var _l = class {
 			D,
 			T,
 			E
-		]), y = /* @__PURE__ */ new Uint32Array(4), x = /* @__PURE__ */ new Int32Array(4), C = new W(), O = null, k = null, A = [], j = [], ee = null;
+		]), y = /* @__PURE__ */ new Uint32Array(4), x = /* @__PURE__ */ new Int32Array(4), C = new W(), O = null, k = null, A = [], j = [], M = null;
 		this.domElement = t, this.debug = {
 			checkShaderErrors: !0,
 			diagnostics: { keywords: !1 },
 			onShaderError: null
 		}, this.autoClear = !0, this.autoClearColor = !0, this.autoClearDepth = !0, this.autoClearStencil = !0, this.sortObjects = !0, this.clippingPlanes = [], this.localClippingEnabled = !1, this.toneMapping = 0, this.toneMappingExposure = 1, this.transmissionResolutionScale = 1;
-		let M = this, N = !1, P = null, ne = null, ae = null, oe = null;
+		let N = this, ee = !1, P = null, ne = null, ae = null, oe = null;
 		this._outputColorSpace = We;
 		let se = 0, ce = 0, F = null, le = -1, ue = null, de = new Qt(), fe = new Qt(), pe = null, me = new K(0), he = 0, ge = t.width, _e = t.height, ve = 1, ye = null, be = null, xe = new Qt(0, 0, ge, _e), Se = new Qt(0, 0, ge, _e), Ce = !1, we = new di(), Te = !1, Ee = !1, De = new rn(), Oe = new W(), ke = new Qt(), Ae = {
 			background: null,
@@ -10830,10 +10830,10 @@ var _l = class {
 			throw t.removeEventListener("webglcontextlost", st, !1), t.removeEventListener("webglcontextrestored", ct, !1), t.removeEventListener("webglcontextcreationerror", lt, !1), V("WebGLRenderer: " + e.message), e;
 		}
 		function it() {
-			Pe = new Fo(I), Pe.init(), $e = new al(I, Pe), Fe = new lo(I, Pe, e, $e), L = new rl(I, Pe), Fe.reversedDepthBuffer && d && L.buffers.depth.setReversed(!0), ne = I.createFramebuffer(), ae = I.createFramebuffer(), oe = I.createFramebuffer(), Ie = new Ro(I), R = new Lc(), z = new il(I, Pe, L, R, Fe, $e, Ie), Le = new Po(M), Re = new to(I), tt = new so(I, Re), ze = new Io(I, Re, Ie, tt), Be = new Bo(I, ze, Re, tt, Ie), Ye = new zo(I, Fe, z), Ke = new uo(R), Ve = new Ic(M, Le, Pe, Fe, tt, Ke), He = new fl(M, R), Ue = new Vc(), Ge = new Jc(Pe), Je = new oo(M, Le, L, Be, p, s), qe = new nl(M, Be, Fe), rt = new pl(I, Ie, Fe, L), Ze = new co(I, Pe, Ie), Qe = new Lo(I, Pe, Ie), Ie.programs = Ve.programs, M.capabilities = Fe, M.extensions = Pe, M.properties = R, M.renderLists = Ue, M.shadowMap = qe, M.state = L, M.info = Ie;
+			Pe = new Fo(I), Pe.init(), $e = new al(I, Pe), Fe = new lo(I, Pe, e, $e), L = new rl(I, Pe), Fe.reversedDepthBuffer && d && L.buffers.depth.setReversed(!0), ne = I.createFramebuffer(), ae = I.createFramebuffer(), oe = I.createFramebuffer(), Ie = new Ro(I), R = new Lc(), z = new il(I, Pe, L, R, Fe, $e, Ie), Le = new Po(N), Re = new to(I), tt = new so(I, Re), ze = new Io(I, Re, Ie, tt), Be = new Bo(I, ze, Re, tt, Ie), Ye = new zo(I, Fe, z), Ke = new uo(R), Ve = new Ic(N, Le, Pe, Fe, tt, Ke), He = new fl(N, R), Ue = new Vc(), Ge = new Jc(Pe), Je = new oo(N, Le, L, Be, p, s), qe = new nl(N, Be, Fe), rt = new pl(I, Ie, Fe, L), Ze = new co(I, Pe, Ie), Qe = new Lo(I, Pe, Ie), Ie.programs = Ve.programs, N.capabilities = Fe, N.extensions = Pe, N.properties = R, N.renderLists = Ue, N.shadowMap = qe, N.state = L, N.info = Ie;
 		}
-		m !== 1009 && (ee = new Ho(m, t.width, t.height, o, r, i));
-		let ot = new ll(M, I);
+		m !== 1009 && (M = new Ho(m, t.width, t.height, o, r, i));
+		let ot = new ll(N, I);
 		this.xr = ot, this.getContext = function() {
 			return I;
 		}, this.getContextAttributes = function() {
@@ -10851,7 +10851,7 @@ var _l = class {
 		}, this.getSize = function(e) {
 			return e.set(ge, _e);
 		}, this.setSize = function(e, n, r = !0) {
-			ot.isPresenting ? B("WebGLRenderer: Can't change size while VR device is presenting.") : (ge = e, _e = n, t.width = Math.floor(e * ve), t.height = Math.floor(n * ve), r === !0 && (t.style.width = e + "px", t.style.height = n + "px"), ee !== null && ee.setSize(t.width, t.height), this.setViewport(0, 0, e, n));
+			ot.isPresenting ? B("WebGLRenderer: Can't change size while VR device is presenting.") : (ge = e, _e = n, t.width = Math.floor(e * ve), t.height = Math.floor(n * ve), r === !0 && (t.style.width = e + "px", t.style.height = n + "px"), M !== null && M.setSize(t.width, t.height), this.setViewport(0, 0, e, n));
 		}, this.getDrawingBufferSize = function(e) {
 			return e.set(ge * ve, _e * ve).floor();
 		}, this.setDrawingBufferSize = function(e, n, r) {
@@ -10865,7 +10865,7 @@ var _l = class {
 						break;
 					}
 				}
-				ee.setEffects(e || []);
+				M.setEffects(e || []);
 			}
 		}, this.getCurrentViewport = function(e) {
 			return e.copy(de);
@@ -10919,10 +10919,10 @@ var _l = class {
 			t.removeEventListener("webglcontextlost", st, !1), t.removeEventListener("webglcontextrestored", ct, !1), t.removeEventListener("webglcontextcreationerror", lt, !1), Je.dispose(), Ue.dispose(), Ge.dispose(), R.dispose(), Le.dispose(), Be.dispose(), tt.dispose(), rt.dispose(), Ve.dispose(), ot.dispose(), ot.removeEventListener("sessionstart", ht), ot.removeEventListener("sessionend", gt), _t.stop();
 		};
 		function st(e) {
-			e.preventDefault(), nt("WebGLRenderer: Context Lost."), N = !0;
+			e.preventDefault(), nt("WebGLRenderer: Context Lost."), ee = !0;
 		}
 		function ct() {
-			nt("WebGLRenderer: Context Restored."), N = !1;
+			nt("WebGLRenderer: Context Restored."), ee = !1;
 			let e = Ie.autoReset, t = qe.enabled, n = qe.autoUpdate, r = qe.needsUpdate, i = qe.type;
 			it(), Ie.autoReset = e, qe.enabled = t, qe.autoUpdate = n, qe.needsUpdate = r, qe.type = i;
 		}
@@ -11025,16 +11025,16 @@ var _l = class {
 				V("WebGLRenderer.render: camera is not an instance of THREE.Camera.");
 				return;
 			}
-			if (N === !0) return;
+			if (ee === !0) return;
 			P !== null && P.renderStart(e, t);
-			let n = ot.enabled === !0 && ot.isPresenting === !0, r = ee !== null && (F === null || n) && ee.begin(M, F);
-			if (e.matrixWorldAutoUpdate === !0 && e.updateMatrixWorld(), t.parent === null && t.matrixWorldAutoUpdate === !0 && t.updateMatrixWorld(), ot.enabled === !0 && ot.isPresenting === !0 && (ee === null || ee.isCompositing() === !1) && (ot.cameraAutoUpdate === !0 && ot.updateCamera(t), t = ot.getCamera()), e.isScene === !0 && e.onBeforeRender(M, e, t, F), k = Ge.get(e, j.length), k.init(t), k.state.textureUnits = z.getTextureUnits(), j.push(k), De.multiplyMatrices(t.projectionMatrix, t.matrixWorldInverse), we.setFromProjectionMatrix(De, Xe, t.reversedDepth), Ee = this.localClippingEnabled, Te = Ke.init(this.clippingPlanes, Ee), O = Ue.get(e, A.length), O.init(), A.push(O), ot.enabled === !0 && ot.isPresenting === !0) {
-				let e = M.xr.getDepthSensingMesh();
-				e !== null && vt(e, t, -Infinity, M.sortObjects);
+			let n = ot.enabled === !0 && ot.isPresenting === !0, r = M !== null && (F === null || n) && M.begin(N, F);
+			if (e.matrixWorldAutoUpdate === !0 && e.updateMatrixWorld(), t.parent === null && t.matrixWorldAutoUpdate === !0 && t.updateMatrixWorld(), ot.enabled === !0 && ot.isPresenting === !0 && (M === null || M.isCompositing() === !1) && (ot.cameraAutoUpdate === !0 && ot.updateCamera(t), t = ot.getCamera()), e.isScene === !0 && e.onBeforeRender(N, e, t, F), k = Ge.get(e, j.length), k.init(t), k.state.textureUnits = z.getTextureUnits(), j.push(k), De.multiplyMatrices(t.projectionMatrix, t.matrixWorldInverse), we.setFromProjectionMatrix(De, Xe, t.reversedDepth), Ee = this.localClippingEnabled, Te = Ke.init(this.clippingPlanes, Ee), O = Ue.get(e, A.length), O.init(), A.push(O), ot.enabled === !0 && ot.isPresenting === !0) {
+				let e = N.xr.getDepthSensingMesh();
+				e !== null && vt(e, t, -Infinity, N.sortObjects);
 			}
-			vt(e, t, 0, M.sortObjects), O.finish(), P !== null && P.updateLights(k.state.lightsArray), M.sortObjects === !0 && O.sort(ye, be), je = ot.enabled === !1 || ot.isPresenting === !1 || ot.hasDepthSensing() === !1, je && Je.addToRenderList(O, e), this.info.render.frame++, this.info.autoReset === !0 && this.info.reset(), Te === !0 && Ke.beginShadows();
+			vt(e, t, 0, N.sortObjects), O.finish(), P !== null && P.updateLights(k.state.lightsArray), N.sortObjects === !0 && O.sort(ye, be), je = ot.enabled === !1 || ot.isPresenting === !1 || ot.hasDepthSensing() === !1, je && Je.addToRenderList(O, e), this.info.render.frame++, this.info.autoReset === !0 && this.info.reset(), Te === !0 && Ke.beginShadows();
 			let i = k.state.shadowsArray;
-			if (qe.render(i, e, t), Te === !0 && Ke.endShadows(), (r && ee.hasRenderPass()) === !1) {
+			if (qe.render(i, e, t), Te === !0 && Ke.endShadows(), (r && M.hasRenderPass()) === !1) {
 				let n = O.opaque, r = O.transmissive;
 				if (k.setupLights(), t.isArrayCamera) {
 					let i = t.cameras;
@@ -11049,7 +11049,7 @@ var _l = class {
 					}
 				} else r.length > 0 && bt(n, r, e, t), je && Je.render(e), yt(O, e, t);
 			}
-			F !== null && ce === 0 && (z.updateMultisampleRenderTarget(F), z.updateRenderTargetMipmap(F)), r && ee.end(M), e.isScene === !0 && e.onAfterRender(M, e, t), tt.resetDefaultState(), le = -1, ue = null, j.pop(), j.length > 0 ? (k = j[j.length - 1], z.setTextureUnits(k.state.textureUnits), Te === !0 && Ke.setGlobalState(M.clippingPlanes, k.state.camera)) : k = null, A.pop(), O = A.length > 0 ? A[A.length - 1] : null, P !== null && P.renderEnd();
+			F !== null && ce === 0 && (z.updateMultisampleRenderTarget(F), z.updateRenderTargetMipmap(F)), r && M.end(N), e.isScene === !0 && e.onAfterRender(N, e, t), tt.resetDefaultState(), le = -1, ue = null, j.pop(), j.length > 0 ? (k = j[j.length - 1], z.setTextureUnits(k.state.textureUnits), Te === !0 && Ke.setGlobalState(N.clippingPlanes, k.state.camera)) : k = null, A.pop(), O = A.length > 0 ? A[A.length - 1] : null, P !== null && P.renderEnd();
 		};
 		function vt(e, t, n, r) {
 			if (e.visible === !1) return;
@@ -11080,7 +11080,7 @@ var _l = class {
 		}
 		function yt(e, t, n, r) {
 			let { opaque: i, transmissive: a, transparent: o } = e;
-			k.setupLightsView(n), Te === !0 && Ke.setGlobalState(M.clippingPlanes, n), r && L.viewport(de.copy(r)), i.length > 0 && xt(i, t, n), a.length > 0 && xt(a, t, n), o.length > 0 && xt(o, t, n), L.buffers.depth.setTest(!0), L.buffers.depth.setMask(!0), L.buffers.color.setMask(!0), L.setPolygonOffset(!1);
+			k.setupLightsView(n), Te === !0 && Ke.setGlobalState(N.clippingPlanes, n), r && L.viewport(de.copy(r)), i.length > 0 && xt(i, t, n), a.length > 0 && xt(a, t, n), o.length > 0 && xt(o, t, n), L.buffers.depth.setTest(!0), L.buffers.depth.setMask(!0), L.buffers.color.setMask(!0), L.setPolygonOffset(!1);
 		}
 		function bt(e, t, n, r) {
 			if ((n.isScene === !0 ? n.overrideMaterial : null) !== null) return;
@@ -11100,13 +11100,13 @@ var _l = class {
 				});
 			}
 			let a = k.state.transmissionRenderTarget[r.id], o = r.viewport || de;
-			a.setSize(o.z * M.transmissionResolutionScale, o.w * M.transmissionResolutionScale);
-			let s = M.getRenderTarget(), c = M.getActiveCubeFace(), l = M.getActiveMipmapLevel();
-			M.setRenderTarget(a), M.getClearColor(me), he = M.getClearAlpha(), he < 1 && M.setClearColor(16777215, .5), M.clear(), je && Je.render(n);
-			let u = M.toneMapping;
-			M.toneMapping = 0;
+			a.setSize(o.z * N.transmissionResolutionScale, o.w * N.transmissionResolutionScale);
+			let s = N.getRenderTarget(), c = N.getActiveCubeFace(), l = N.getActiveMipmapLevel();
+			N.setRenderTarget(a), N.getClearColor(me), he = N.getClearAlpha(), he < 1 && N.setClearColor(16777215, .5), N.clear(), je && Je.render(n);
+			let u = N.toneMapping;
+			N.toneMapping = 0;
 			let d = r.viewport;
-			if (r.viewport !== void 0 && (r.viewport = void 0), k.setupLightsView(r), Te === !0 && Ke.setGlobalState(M.clippingPlanes, r), xt(e, n, r), z.updateMultisampleRenderTarget(a), z.updateRenderTargetMipmap(a), Pe.has("WEBGL_multisampled_render_to_texture") === !1) {
+			if (r.viewport !== void 0 && (r.viewport = void 0), k.setupLightsView(r), Te === !0 && Ke.setGlobalState(N.clippingPlanes, r), xt(e, n, r), z.updateMultisampleRenderTarget(a), z.updateRenderTargetMipmap(a), Pe.has("WEBGL_multisampled_render_to_texture") === !1) {
 				let e = !1;
 				for (let i = 0, a = t.length; i < a; i++) {
 					let { object: a, geometry: o, material: s, group: c } = t[i];
@@ -11117,7 +11117,7 @@ var _l = class {
 				}
 				e === !0 && (z.updateMultisampleRenderTarget(a), z.updateRenderTargetMipmap(a));
 			}
-			M.setRenderTarget(s, c, l), M.setClearColor(me, he), d !== void 0 && (r.viewport = d), M.toneMapping = u;
+			N.setRenderTarget(s, c, l), N.setClearColor(me, he), d !== void 0 && (r.viewport = d), N.toneMapping = u;
 		}
 		function xt(e, t, n) {
 			let r = t.isScene === !0 ? t.overrideMaterial : null;
@@ -11127,7 +11127,7 @@ var _l = class {
 			}
 		}
 		function St(e, t, n, r, i, a) {
-			P !== null && i.isNodeMaterial && P.setObject(e, i), e.onBeforeRender(M, t, n, r, i, a), e.modelViewMatrix.multiplyMatrices(n.matrixWorldInverse, e.matrixWorld), e.normalMatrix.getNormalMatrix(e.modelViewMatrix), i.onBeforeRender(M, t, n, r, e, a), i.transparent === !0 && i.side === 2 && i.forceSinglePass === !1 ? (i.side = 1, i.needsUpdate = !0, M.renderBufferDirect(n, t, r, i, e, a), i.side = 0, i.needsUpdate = !0, M.renderBufferDirect(n, t, r, i, e, a), i.side = 2) : M.renderBufferDirect(n, t, r, i, e, a), e.onAfterRender(M, t, n, r, i, a);
+			P !== null && i.isNodeMaterial && P.setObject(e, i), e.onBeforeRender(N, t, n, r, i, a), e.modelViewMatrix.multiplyMatrices(n.matrixWorldInverse, e.matrixWorld), e.normalMatrix.getNormalMatrix(e.modelViewMatrix), i.onBeforeRender(N, t, n, r, e, a), i.transparent === !0 && i.side === 2 && i.forceSinglePass === !1 ? (i.side = 1, i.needsUpdate = !0, N.renderBufferDirect(n, t, r, i, e, a), i.side = 0, i.needsUpdate = !0, N.renderBufferDirect(n, t, r, i, e, a), i.side = 2) : N.renderBufferDirect(n, t, r, i, e, a), e.onAfterRender(N, t, n, r, i, a);
 		}
 		function Ct(e, t, n) {
 			t.isScene !== !0 && (t = Ae);
@@ -11138,7 +11138,7 @@ var _l = class {
 			let d = l.get(c);
 			if (d !== void 0) {
 				if (r.currentProgram === d && r.lightsStateVersion === o) return Tt(e, s), d;
-			} else s.uniforms = Ve.getUniforms(e), P !== null && e.isNodeMaterial && P.build(e, n, s), e.onBeforeCompile(s, M), d = Ve.acquireProgram(s, c), l.set(c, d), r.uniforms = s.uniforms;
+			} else s.uniforms = Ve.getUniforms(e), P !== null && e.isNodeMaterial && P.build(e, n, s), e.onBeforeCompile(s, N), d = Ve.acquireProgram(s, c), l.set(c, d), r.uniforms = s.uniforms;
 			let f = r.uniforms;
 			return (!e.isShaderMaterial && !e.isRawShaderMaterial || e.clipping === !0) && (f.clippingPlanes = Ke.uniform), Tt(e, s), r.needsLights = kt(e), r.lightsStateVersion = o, r.needsLights && (f.ambientLightColor.value = i.state.ambient, f.lightProbe.value = i.state.probe, f.sunLights.value = i.state.sun, f.sunLightShadows.value = i.state.sunShadow, f.directionalLights.value = i.state.directional, f.directionalLightShadows.value = i.state.directionalShadow, f.spotLights.value = i.state.spot, f.spotLightShadows.value = i.state.spotShadow, f.rectAreaLights.value = i.state.rectArea, f.ltc_1.value = i.state.rectAreaLTC1, f.ltc_2.value = i.state.rectAreaLTC2, f.pointLights.value = i.state.point, f.pointLightShadows.value = i.state.pointShadow, f.hemisphereLights.value = i.state.hemi, f.sunShadowMatrix.value = i.state.sunShadowMatrix, f.sunShadowCascade.value = i.state.sunShadowCascade, f.directionalShadowMatrix.value = i.state.directionalShadowMatrix, f.spotLightMatrix.value = i.state.spotLightMatrix, f.spotLightMap.value = i.state.spotLightMap, f.pointShadowMatrix.value = i.state.pointShadowMatrix), r.lightProbeGrid = k.state.lightProbeGridArray.length > 0, r.currentProgram = d, r.uniformsList = null, d;
 		}
@@ -11165,8 +11165,8 @@ var _l = class {
 		}
 		function Dt(e, t, n, r, i) {
 			t.isScene !== !0 && (t = Ae), z.resetTextureUnits();
-			let a = t.fog, o = r.isMeshStandardMaterial || r.isMeshLambertMaterial || r.isMeshPhongMaterial ? t.environment : null, s = F === null ? M.outputColorSpace : F.isXRRenderTarget === !0 ? F.texture.colorSpace : Vt.workingColorSpace, c = r.isMeshStandardMaterial || r.isMeshLambertMaterial && !r.envMap || r.isMeshPhongMaterial && !r.envMap, l = Le.get(r.envMap || o, c), u = r.vertexColors === !0 && !!n.attributes.color && n.attributes.color.itemSize === 4, d = !!n.attributes.tangent && (!!r.normalMap || r.anisotropy > 0), f = !!n.morphAttributes.position, p = !!n.morphAttributes.normal, m = !!n.morphAttributes.color, h = 0;
-			r.toneMapped && (F === null || F.isXRRenderTarget === !0) && (h = M.toneMapping);
+			let a = t.fog, o = r.isMeshStandardMaterial || r.isMeshLambertMaterial || r.isMeshPhongMaterial ? t.environment : null, s = F === null ? N.outputColorSpace : F.isXRRenderTarget === !0 ? F.texture.colorSpace : Vt.workingColorSpace, c = r.isMeshStandardMaterial || r.isMeshLambertMaterial && !r.envMap || r.isMeshPhongMaterial && !r.envMap, l = Le.get(r.envMap || o, c), u = r.vertexColors === !0 && !!n.attributes.color && n.attributes.color.itemSize === 4, d = !!n.attributes.tangent && (!!r.normalMap || r.anisotropy > 0), f = !!n.morphAttributes.position, p = !!n.morphAttributes.normal, m = !!n.morphAttributes.color, h = 0;
+			r.toneMapped && (F === null || F.isXRRenderTarget === !0) && (h = N.toneMapping);
 			let g = n.morphAttributes.position || n.morphAttributes.normal || n.morphAttributes.color, _ = g === void 0 ? 0 : g.length, v = R.get(r), y = k.state.lights;
 			if (Te === !0 && (Ee === !0 || e !== ue)) {
 				let t = e === ue && r.id === le;
@@ -11194,7 +11194,7 @@ var _l = class {
 			i.isBatchedMesh && (T.setOptional(I, i, "batchingTexture"), T.setValue(I, "batchingTexture", i._matricesTexture, z), T.setOptional(I, i, "batchingIdTexture"), T.setValue(I, "batchingIdTexture", i._indirectTexture, z), T.setOptional(I, i, "batchingColorTexture"), i._colorsTexture !== null && T.setValue(I, "batchingColorTexture", i._colorsTexture, z));
 			let D = n.morphAttributes;
 			if ((D.position !== void 0 || D.normal !== void 0 || D.color !== void 0) && Ye.update(i, n, x), (C || v.receiveShadow !== i.receiveShadow) && (v.receiveShadow = i.receiveShadow, T.setValue(I, "receiveShadow", i.receiveShadow)), (r.isMeshStandardMaterial || r.isMeshLambertMaterial || r.isMeshPhongMaterial) && r.envMap === null && t.environment !== null && (E.envMapIntensity.value = t.environmentIntensity), E.dfgLUT !== void 0 && (E.dfgLUT.value = gl()), C) {
-				if (T.setValue(I, "toneMappingExposure", M.toneMappingExposure), v.needsLights && Ot(E, w), a && r.fog === !0 && He.refreshFogUniforms(E, a), He.refreshMaterialUniforms(E, r, ve, _e, k.state.transmissionRenderTarget[e.id]), v.needsLights && v.lightProbeGrid) {
+				if (T.setValue(I, "toneMappingExposure", N.toneMappingExposure), v.needsLights && Ot(E, w), a && r.fog === !0 && He.refreshFogUniforms(E, a), He.refreshMaterialUniforms(E, r, ve, _e, k.state.transmissionRenderTarget[e.id]), v.needsLights && v.lightProbeGrid) {
 					let e = v.lightProbeGrid;
 					E.probesSH.value = e.texture, E.probesMin.value.copy(e.boundingBox.min), E.probesMax.value.copy(e.boundingBox.max), E.probesResolution.value.copy(e.resolution);
 				}
@@ -12661,9 +12661,61 @@ function Uu(e, t) {
 	}));
 }
 //#endregion
+//#region src/temperature-field.js
+var Wu = 2.6, Gu = .18;
+function Ku(e, t) {
+	let n = /* @__PURE__ */ new Map();
+	for (let r of t) {
+		let t = e.rooms.find((e) => e.id === r.placement?.room_id), i = r.metrics?.temperature_f;
+		if (!t || r.stale || !Number.isFinite(i)) continue;
+		let a = Nu(t, e);
+		n.has(a) || n.set(a, []), n.get(a).push({
+			x: r.placement.position[0],
+			z: r.placement.position[1],
+			value: i
+		});
+	}
+	for (let [e, t] of n) t.length < 2 && n.delete(e);
+	return n;
+}
+function qu(e, t, n) {
+	let r = 0, i = 0;
+	for (let a of e) {
+		let e = Math.hypot(t - a.x, n - a.z);
+		if (e > 8) continue;
+		let o = 1 / (e + Gu) ** Wu;
+		r += o * a.value, i += o;
+	}
+	return i ? r / i : null;
+}
+var Ju = [
+	[68, "cold"],
+	[72.5, "comfortable"],
+	[76.5, "warm"],
+	[79, "hot"]
+];
+function Yu(e, t) {
+	if (e <= Ju[0][0]) return [...t.cold];
+	for (let n = 1; n < Ju.length; n++) {
+		let [r, i] = Ju[n], [a, o] = Ju[n - 1];
+		if (e > r) continue;
+		let s = (e - a) / (r - a);
+		return t[o].map((e, n) => Math.round(e + (t[i][n] - e) * s));
+	}
+	return [...t.hot];
+}
+function Xu(e, t, n, r, i) {
+	let a = new Uint8Array(n * r * 4);
+	for (let o = 0; o < r; o++) for (let s = 0; s < n; s++) {
+		let c = qu(e, t[0] + (s + .5) / n * t[2], t[1] + (o + .5) / r * t[3]);
+		c !== null && a.set([...Yu(c, i), 255], (o * n + s) * 4);
+	}
+	return a;
+}
+//#endregion
 //#region src/temperature-display.js
-function Wu(e, t, n, r = null) {
-	if (r) return Gu(e, t, n, r);
+function Zu(e, t, n, r = null) {
+	if (r) return Qu(e, t, n, r);
 	let i = [];
 	for (let r of [...e].sort((e, t) => (t.priority || 0) - (e.priority || 0))) {
 		if (r.w > t - 12 || r.h > n - 12) continue;
@@ -12683,7 +12735,7 @@ function Wu(e, t, n, r = null) {
 	}
 	return i;
 }
-function Gu(e, t, n, r) {
+function Qu(e, t, n, r) {
 	let i = [], a = (e) => i.some((t) => e.x < t.x + t.w + 6 && e.x + e.w + 6 > t.x && e.y < t.y + t.h + 6 && e.y + e.h + 6 > t.y), o = (e) => e.x + e.w <= r.left - 12 || e.x >= r.right + 12 || e.y + e.h <= r.top - 12 || e.y >= r.bottom + 12;
 	for (let s of [...e].sort((e, t) => (t.priority || 0) - (e.priority || 0) || e.y - t.y)) {
 		let e = [], c = r.left - s.w - 12, l = r.right + 12;
@@ -12707,7 +12759,7 @@ function Gu(e, t, n, r) {
 	}
 	return i;
 }
-function Ku(e, t, n = 100, r = 24) {
+function $u(e, t, n = 100, r = 24) {
 	let i = e.map((e, n) => ({
 		value: e,
 		time: Date.parse(t[n])
@@ -12750,8 +12802,8 @@ function Ku(e, t, n = 100, r = 24) {
 		max: s
 	};
 }
-function qu(e, t, n, r = 100) {
-	let i = t?.series?.find((e) => e.source === n.source && e.sensor_id === n.sensor_id), a = Ku(i?.values || [], t?.times || [], r, 24), o = document.createElement("span");
+function ed(e, t, n, r = 100) {
+	let i = t?.series?.find((e) => e.source === n.source && e.sensor_id === n.sensor_id), a = $u(i?.values || [], t?.times || [], r, 24), o = document.createElement("span");
 	if (o.className = "temperature-trend", a.min == null) {
 		o.textContent = "No 24h observations", e.append(o);
 		return;
@@ -12771,8 +12823,8 @@ function qu(e, t, n, r = 100) {
 }
 //#endregion
 //#region src/view.js
-var Ju = .5, Yu = (e, t) => Ju * (e ? .55 + .45 * t : 1);
-function Xu(e, t, n, r, i = {}) {
+var td = .5, nd = (e, t) => td * (e ? .55 + .45 * t : 1);
+function rd(e, t, n, r, i = {}) {
 	let a = Mu(n), o = Jl(n), s = getComputedStyle(e), c = new _l({
 		canvas: e,
 		antialias: !0,
@@ -12811,7 +12863,7 @@ function Xu(e, t, n, r, i = {}) {
 		let f = Math.min(n.wallHeight ?? 2.6, n.interiorWallHeight ?? n.wallHeight ?? 2.6) * .94, p = t.rooms.map((e) => {
 			let [t, n, r, i] = e.rect, a = .05, o = new ii(new Ai(Math.max(.05, r - 2 * a), f, Math.max(.05, i - 2 * a)), new Kr({
 				transparent: !0,
-				opacity: Ju,
+				opacity: td,
 				depthWrite: !1,
 				toneMapped: !1
 			}));
@@ -12821,7 +12873,8 @@ function Xu(e, t, n, r, i = {}) {
 			level: e,
 			group: u,
 			floors: o.floors,
-			volumes: p
+			volumes: p,
+			field: null
 		};
 	}), p = (n.stairs || []).map((e) => {
 		let t = new Mn();
@@ -12833,16 +12886,72 @@ function Xu(e, t, n, r, i = {}) {
 			stair: e,
 			group: t
 		};
-	}), m = { floors: f.flatMap((e) => e.floors) }, h = new Map(f.flatMap((e) => e.volumes.map((t) => [t.userData.id, {
+	}), h = { floors: f.flatMap((e) => e.floors) }, g = new Map(f.flatMap((e) => e.volumes.map((t) => [t.userData.id, {
 		mesh: t,
 		upper: e.level.elevation > a[0].elevation
-	}]))), g = i.floorOpacity ?? 1, _ = (e) => Yu(e && ne === "all", g);
-	function v() {
-		let e = ne === "all" ? g : 1;
-		for (let { mesh: e, upper: t } of h.values()) e.material.opacity = _(t);
-		for (let t of f.filter((e) => e.level.elevation > a[0].elevation)) for (let n of t.floors) n.material.transparent = e < 1, n.material.opacity = e, n.material.depthWrite = e >= 1, n.material.needsUpdate = !0;
+	}]))), _ = i.floorOpacity ?? 1, v = (e) => nd(e && ae === "all", _);
+	function y() {
+		let e = ae === "all" ? _ : 1;
+		for (let { mesh: e, upper: t } of g.values()) e.material.opacity = v(t);
+		for (let t of f.filter((e) => e.level.elevation > a[0].elevation)) {
+			for (let n of t.floors) n.material.transparent = e < 1, n.material.opacity = e, n.material.depthWrite = e >= 1, n.material.needsUpdate = !0;
+			t.field && (t.field.material.opacity = e);
+		}
 	}
-	let y = (n.accesses || []).map((e) => {
+	function b(e) {
+		let t = n.rooms.filter((t) => Nu(t, n) === e.level.id).map((e) => e.rect), r = Math.min(...t.map((e) => e[0])), i = Math.min(...t.map((e) => e[1])), o = [
+			r,
+			i,
+			Math.max(...t.map((e) => e[0] + e[2])) - r,
+			Math.max(...t.map((e) => e[1] + e[3])) - i
+		], s = (e) => Math.max(8, Math.min(96, Math.round(e * 8))), c = s(o[2]), l = s(o[3]), u = new si(new Uint8Array(c * l * 4), c, l);
+		u.colorSpace = We, u.magFilter = u.minFilter = m;
+		let d = new Kr({
+			map: u,
+			transparent: !0,
+			depthWrite: !1,
+			toneMapped: !1
+		}), f = new Mn();
+		for (let t of e.floors) {
+			if (!t.geometry.attributes.position) continue;
+			t.updateMatrix();
+			let e = t.geometry.clone().applyMatrix4(t.matrix), n = e.attributes.position, r = e.attributes.uv;
+			for (let e = 0; e < n.count; e++) r.setXY(e, (n.getX(e) - o[0]) / o[2], (n.getZ(e) - o[1]) / o[3]);
+			let i = new ii(e, d);
+			i.position.y = .015, i.renderOrder = 1, i.raycast = () => {}, f.add(i);
+		}
+		return e.level.elevation > a[0].elevation && ae === "all" && (d.opacity = _), e.group.add(f), {
+			group: f,
+			material: d,
+			texture: u,
+			rect: o,
+			columns: c,
+			rows: l
+		};
+	}
+	function x(e) {
+		let t = e ? Ku(n, e) : /* @__PURE__ */ new Map(), r = Object.fromEntries([
+			"cold",
+			"comfortable",
+			"warm",
+			"hot"
+		].map((e) => {
+			let t = new K(s.getPropertyValue(`--temperature-${e}`).trim()).getHex();
+			return [e, [
+				t >> 16,
+				t >> 8 & 255,
+				t & 255
+			]];
+		}));
+		for (let e of f) {
+			let n = t.get(e.level.id);
+			if (e.field && (e.field.group.visible = !!n), !n) continue;
+			let i = e.field ??= b(e);
+			i.texture.image.data.set(Xu(n, i.rect, i.columns, i.rows, r)), i.texture.needsUpdate = !0;
+		}
+		return t;
+	}
+	let S = (n.accesses || []).map((e) => {
 		let t = new Mn(), [n, r, i, o] = e.rect, c = a.find((t) => t.id === e.toLevel).elevation, u = new Gi({ color: s.getPropertyValue("--olive-600").trim() });
 		for (let [e, a, s, l] of [
 			[
@@ -12880,15 +12989,15 @@ function Xu(e, t, n, r, i = {}) {
 		};
 	});
 	l.add(new ma(16777215, 5592388, 2.3));
-	let b = new ka(16777215, 2);
-	b.position.set(8, 18, 10), l.add(b);
-	let x = new Ol(u, e);
-	x.enablePan = !1, x.minPolarAngle = Math.PI * .12, x.maxPolarAngle = Math.PI * .41, x.minAzimuthAngle = o.camera.azimuth * Math.PI / 180 - Math.PI / 4, x.maxAzimuthAngle = o.camera.azimuth * Math.PI / 180 + Math.PI / 4;
-	let { minX: S, minZ: C, maxX: w, maxZ: T } = o.bounds, E = Math.max(w - S, T - C);
-	x.minDistance = E * .65, x.maxDistance = E * 5;
-	let D = new tr();
-	for (let e of f) D.union(new tr().setFromObject(e.group));
-	let O = D.getBoundingSphere(new Er()), k = O.center, A = o.rooms.map((e) => {
+	let C = new ka(16777215, 2);
+	C.position.set(8, 18, 10), l.add(C);
+	let w = new Ol(u, e);
+	w.enablePan = !1, w.minPolarAngle = Math.PI * .12, w.maxPolarAngle = Math.PI * .41, w.minAzimuthAngle = o.camera.azimuth * Math.PI / 180 - Math.PI / 4, w.maxAzimuthAngle = o.camera.azimuth * Math.PI / 180 + Math.PI / 4;
+	let { minX: T, minZ: E, maxX: D, maxZ: O } = o.bounds, k = Math.max(D - T, O - E);
+	w.minDistance = k * .65, w.maxDistance = k * 5;
+	let A = new tr();
+	for (let e of f) A.union(new tr().setFromObject(e.group));
+	let j = A.getBoundingSphere(new Er()), M = j.center, N = o.rooms.map((e) => {
 		let r = document.createElement("span");
 		r.className = "home3d-label", t.append(r);
 		let i = Nu(n.rooms.find((t) => t.id === e.id), n), o = a.find((e) => e.id === i).elevation;
@@ -12898,7 +13007,7 @@ function Xu(e, t, n, r, i = {}) {
 			node: r,
 			point: new W(e.x + e.w / 2, o + .3, e.z + e.d / 2)
 		};
-	}), j = f.filter((e) => e.floors.length).map(({ level: e }) => {
+	}), ee = f.filter((e) => e.floors.length).map(({ level: e }) => {
 		let r = document.createElement("span");
 		r.className = "home3d-label", t.append(r), r.textContent = e.name;
 		let i = Pu(n, e.id).rooms;
@@ -12907,48 +13016,48 @@ function Xu(e, t, n, r, i = {}) {
 			onlyAll: !0,
 			point: new W(Math.min(...i.map((e) => e.rect[0])) - .5, e.elevation + .3, Math.min(...i.map((e) => e.rect[1])))
 		};
-	}), ee = new Map(m.floors.map((e) => (e.material = e.material.clone(), e.userData.baseColor = e.material.color.clone(), [e.userData.id, e]))), M = /* @__PURE__ */ new Map(), N = /* @__PURE__ */ new Map(), P = y.map(({ access: e, elevation: n }) => {
+	}), P = new Map(h.floors.map((e) => (e.material = e.material.clone(), e.userData.baseColor = e.material.color.clone(), [e.userData.id, e]))), te = /* @__PURE__ */ new Map(), ne = /* @__PURE__ */ new Map(), re = S.map(({ access: e, elevation: n }) => {
 		let r = document.createElement("span");
 		return r.className = "home3d-label", r.textContent = e.name, t.append(r), {
 			node: r,
 			levels: [e.level, e.toLevel],
 			point: new W(e.rect[0] + e.rect[2] / 2, n + .1, e.rect[1] + e.rect[3] / 2)
 		};
-	}), te = !1, ne = "all", re = i.compactTemperatures ? document.createElementNS("http://www.w3.org/2000/svg", "svg") : null;
-	re && (re.classList.add("temperature-leaders"), t.prepend(re));
-	function ie() {
+	}), ie = !1, ae = "all", oe = i.compactTemperatures ? document.createElementNS("http://www.w3.org/2000/svg", "svg") : null;
+	oe && (oe.classList.add("temperature-leaders"), t.prepend(oe));
+	function se() {
 		let t = {
 			left: Infinity,
 			right: -Infinity,
 			top: Infinity,
 			bottom: -Infinity
 		};
-		for (let n of [D.min.x, D.max.x]) for (let r of [D.min.y, D.max.y]) for (let i of [D.min.z, D.max.z]) {
+		for (let n of [A.min.x, A.max.x]) for (let r of [A.min.y, A.max.y]) for (let i of [A.min.z, A.max.z]) {
 			let a = new W(n, r, i).project(u), o = (a.x + 1) * e.clientWidth / 2, s = (1 - a.y) * e.clientHeight / 2;
 			t.left = Math.min(t.left, o), t.right = Math.max(t.right, o), t.top = Math.min(t.top, s), t.bottom = Math.max(t.bottom, s);
 		}
 		return t;
 	}
-	function ae() {
-		if (te || document.hidden) return;
+	function ce() {
+		if (ie || document.hidden) return;
 		c.render(l, u);
 		let t = e.getBoundingClientRect();
 		for (let e of [
-			...A,
-			...j,
-			...P,
-			...M.values()
+			...N,
+			...ee,
+			...re,
+			...te.values()
 		]) {
 			if (i.compactTemperatures && !e.node.classList.contains("home3d-sensor-marker")) {
 				e.node.hidden = !0;
 				continue;
 			}
 			let n = e.point.clone().project(u);
-			e.node.hidden = (e.levels ? ne !== "all" && !e.levels.includes(ne) : e.onlyAll ? ne !== "all" : A.includes(e) && ne === "all" || ne !== "all" && e.level !== ne) || n.z < -1 || n.z > 1, e.node.style.left = `${(n.x + 1) * t.width / 2}px`, e.node.style.top = `${(1 - n.y) * t.height / 2}px`;
+			e.node.hidden = (e.levels ? ae !== "all" && !e.levels.includes(ae) : e.onlyAll ? ae !== "all" : N.includes(e) && ae === "all" || ae !== "all" && e.level !== ae) || n.z < -1 || n.z > 1, e.node.style.left = `${(n.x + 1) * t.width / 2}px`, e.node.style.top = `${(1 - n.y) * t.height / 2}px`;
 		}
-		if (re) {
-			re.replaceChildren();
-			let e = [...M.values()].filter((e) => !e.node.hidden).map((e) => {
+		if (oe) {
+			oe.replaceChildren();
+			let e = [...te.values()].filter((e) => !e.node.hidden).map((e) => {
 				let n = e.point.clone().project(u), r = (n.x + 1) * t.width / 2, i = (1 - n.y) * t.height / 2;
 				return {
 					label: e,
@@ -12962,86 +13071,86 @@ function Xu(e, t, n, r, i = {}) {
 				};
 			});
 			for (let t of e) t.label.node.hidden = !0;
-			for (let n of Wu(e, t.width, t.height, i.outsideTemperatureLabels ? ie() : null)) {
+			for (let n of Zu(e, t.width, t.height, i.outsideTemperatureLabels ? se() : null)) {
 				let e = n.label.node;
 				e.hidden = !1, e.style.left = `${n.x}px`, e.style.top = `${n.y}px`;
-				let t = document.createElementNS(re.namespaceURI, "line");
-				t.setAttribute("x1", n.anchorX), t.setAttribute("y1", n.anchorY), t.setAttribute("x2", Math.max(n.x, Math.min(n.x + n.w, n.anchorX))), t.setAttribute("y2", Math.max(n.y, Math.min(n.y + n.h, n.anchorY))), re.append(t);
-				let r = document.createElementNS(re.namespaceURI, "circle");
-				r.setAttribute("cx", n.anchorX), r.setAttribute("cy", n.anchorY), r.setAttribute("r", 3), re.append(r);
+				let t = document.createElementNS(oe.namespaceURI, "line");
+				t.setAttribute("x1", n.anchorX), t.setAttribute("y1", n.anchorY), t.setAttribute("x2", Math.max(n.x, Math.min(n.x + n.w, n.anchorX))), t.setAttribute("y2", Math.max(n.y, Math.min(n.y + n.h, n.anchorY))), oe.append(t);
+				let r = document.createElementNS(oe.namespaceURI, "circle");
+				r.setAttribute("cx", n.anchorX), r.setAttribute("cy", n.anchorY), r.setAttribute("r", 3), oe.append(r);
 			}
 		}
 	}
-	function oe() {
-		x.target.copy(k);
-		let t = o.camera.elevation * Math.PI / 180, n = u.fov * Math.PI / 360, r = i.outsideTemperatureLabels ? Math.min(130, e.clientWidth * .24) : 0, a = r ? Math.max(.25, (e.clientWidth - 2 * r) / Math.max(1, e.clientHeight)) : u.aspect, s = Math.atan(Math.tan(n) * a), c = O.radius / Math.sin(Math.min(n, s)) * 1.06;
-		x.maxDistance = Math.max(E * 5, c * 1.5), u.position.copy(k).add(new W(d.x * Math.cos(t), Math.sin(t), d.z * Math.cos(t)).multiplyScalar(c)), x.update(), ae();
+	function F() {
+		w.target.copy(M);
+		let t = o.camera.elevation * Math.PI / 180, n = u.fov * Math.PI / 360, r = i.outsideTemperatureLabels ? Math.min(130, e.clientWidth * .24) : 0, a = r ? Math.max(.25, (e.clientWidth - 2 * r) / Math.max(1, e.clientHeight)) : u.aspect, s = Math.atan(Math.tan(n) * a), c = j.radius / Math.sin(Math.min(n, s)) * 1.06;
+		w.maxDistance = Math.max(k * 5, c * 1.5), u.position.copy(M).add(new W(d.x * Math.cos(t), Math.sin(t), d.z * Math.cos(t)).multiplyScalar(c)), w.update(), ce();
 	}
-	function se() {
+	function le() {
 		let t = e.getBoundingClientRect();
-		t.width && t.height && (c.setSize(t.width, t.height, !1), u.aspect = t.width / t.height, u.updateProjectionMatrix(), oe());
+		t.width && t.height && (c.setSize(t.width, t.height, !1), u.aspect = t.width / t.height, u.updateProjectionMatrix(), F());
 	}
-	x.addEventListener("change", ae);
-	let ce = new ResizeObserver(se);
-	ce.observe(e);
-	let F = new qa(), le, ue = (e) => {
-		le = [e.clientX, e.clientY];
-	}, de = (t) => {
-		if (!le || Math.hypot(t.clientX - le[0], t.clientY - le[1]) > 5) return;
+	w.addEventListener("change", ce);
+	let ue = new ResizeObserver(le);
+	ue.observe(e);
+	let de = new qa(), fe, pe = (e) => {
+		fe = [e.clientX, e.clientY];
+	}, me = (t) => {
+		if (!fe || Math.hypot(t.clientX - fe[0], t.clientY - fe[1]) > 5) return;
 		let n = e.getBoundingClientRect();
-		F.setFromCamera(new U((t.clientX - n.left) / n.width * 2 - 1, 1 - (t.clientY - n.top) / n.height * 2), u);
-		let i = F.intersectObjects(f.filter((e) => e.group.visible).flatMap((e) => e.floors), !1)[0];
+		de.setFromCamera(new U((t.clientX - n.left) / n.width * 2 - 1, 1 - (t.clientY - n.top) / n.height * 2), u);
+		let i = de.intersectObjects(f.filter((e) => e.group.visible).flatMap((e) => e.floors), !1)[0];
 		i && r(i.object.userData.id);
 	};
-	return e.addEventListener("pointerdown", ue), e.addEventListener("pointerup", de), document.addEventListener("visibilitychange", ae), se(), {
-		reset: oe,
+	return e.addEventListener("pointerdown", pe), e.addEventListener("pointerup", me), document.addEventListener("visibilitychange", ce), le(), {
+		reset: F,
 		setFloorOpacity(e) {
-			e = Math.max(.15, Math.min(1, e)), g = e, v(), ae();
+			e = Math.max(.15, Math.min(1, e)), _ = e, y(), ce();
 		},
 		setLevel(e) {
-			ne = e, v();
+			ae = e, y();
 			for (let t of f) t.group.visible = e === "all" || t.level.id === e;
 			for (let t of p) t.group.visible = e === "all" || t.stair.level === e || t.stair.toLevel === e;
-			for (let { access: t, group: n } of y) n.visible = e === "all" || t.level === e || t.toLevel === e;
-			D.makeEmpty();
-			for (let e of f.filter((e) => e.group.visible)) D.union(new tr().setFromObject(e.group));
-			D.isEmpty() || (D.getBoundingSphere(O), k.copy(O.center)), oe();
+			for (let { access: t, group: n } of S) n.visible = e === "all" || t.level === e || t.toLevel === e;
+			A.makeEmpty();
+			for (let e of f.filter((e) => e.group.visible)) A.union(new tr().setFromObject(e.group));
+			A.isEmpty() || (A.getBoundingSphere(j), M.copy(j.center)), F();
 		},
-		update(e, r, o, c = [], l = null) {
-			let u = c.filter((e) => e.placement), d = new Set(u.map(Au));
-			for (let [e, t] of N) d.has(e) || (t.removeFromParent(), t.geometry.dispose(), t.material.dispose(), N.delete(e));
-			for (let [e, t] of M) d.has(e) || (t.node.remove(), M.delete(e));
-			for (let e of u) {
+		update(e, r, o, c = [], l = null, u = !1) {
+			let d = c.filter((e) => e.placement), p = new Set(d.map(Au));
+			for (let [e, t] of ne) p.has(e) || (t.removeFromParent(), t.geometry.dispose(), t.material.dispose(), ne.delete(e));
+			for (let [e, t] of te) p.has(e) || (t.node.remove(), te.delete(e));
+			for (let e of d) {
 				let c = Au(e);
-				if (!M.has(c)) {
+				if (!te.has(c)) {
 					let e = document.createElement("span");
-					e.className = "home3d-label home3d-sensor-marker", t.append(e), M.set(c, {
+					e.className = "home3d-label home3d-sensor-marker", t.append(e), te.set(c, {
 						node: e,
 						point: new W()
 					}), i.compactTemperatures && (e.tabIndex = 0, e.setAttribute("role", "button"), e.addEventListener("click", (e) => {
-						e.stopPropagation(), i.onSensorPick?.(M.get(c).row);
+						e.stopPropagation(), i.onSensorPick?.(te.get(c).row);
 					}), e.addEventListener("keydown", (e) => {
-						(e.key === "Enter" || e.key === " ") && (e.preventDefault(), i.onSensorPick?.(M.get(c).row));
+						(e.key === "Enter" || e.key === " ") && (e.preventDefault(), i.onSensorPick?.(te.get(c).row));
 					}));
 				}
-				let d = M.get(c);
-				d.row = e;
+				let u = te.get(c);
+				u.row = e;
 				let p = n.rooms.find((t) => t.id === e.placement.room_id);
-				d.level = p ? Nu(p, n) : null;
-				let m = a.find((e) => e.id === d.level)?.elevation || 0;
-				if (d.point.set(e.placement.position[0], m + (e.placement.height ?? .65), e.placement.position[1]), e.placement.mount === "pole-base") {
-					N.has(c) || N.set(c, new ii(new ji(.035, .035, n.wallHeight, 8), new Gi({ color: s.getPropertyValue("--text-light").trim() })));
-					let t = N.get(c);
-					f.find((e) => e.level.id === d.level)?.group.add(t), t.position.set(e.placement.position[0], n.wallHeight / 2, e.placement.position[1]);
-				} else if (N.has(c)) {
-					let e = N.get(c);
-					e.removeFromParent(), e.geometry.dispose(), e.material.dispose(), N.delete(c);
+				u.level = p ? Nu(p, n) : null;
+				let m = a.find((e) => e.id === u.level)?.elevation || 0;
+				if (u.point.set(e.placement.position[0], m + (e.placement.height ?? .65), e.placement.position[1]), e.placement.mount === "pole-base") {
+					ne.has(c) || ne.set(c, new ii(new ji(.035, .035, n.wallHeight, 8), new Gi({ color: s.getPropertyValue("--text-light").trim() })));
+					let t = ne.get(c);
+					f.find((e) => e.level.id === u.level)?.group.add(t), t.position.set(e.placement.position[0], n.wallHeight / 2, e.placement.position[1]);
+				} else if (ne.has(c)) {
+					let e = ne.get(c);
+					e.removeFromParent(), e.geometry.dispose(), e.material.dispose(), ne.delete(c);
 				}
-				d.node.dataset.sensorSource = e.source, d.node.classList.toggle("stale", e.stale);
+				u.node.dataset.sensorSource = e.source, u.node.classList.toggle("stale", e.stale);
 				let h = r === "temperature_f" ? o(e.metrics?.temperature_f, "temperature_f") : ju(e);
 				if (i.compactTemperatures) {
 					let t = e.display;
-					d.node.dataset.status = t.status, d.node.dataset.band = t.band, d.node.dataset.ice = String(t.status === "recent" && t.value < 68), d.node.dataset.heat = String(t.status === "recent" && t.value > 78);
+					u.node.dataset.status = t.status, u.node.dataset.band = t.band, u.node.dataset.ice = String(t.status === "recent" && t.value < 68), u.node.dataset.heat = String(t.status === "recent" && t.value > 78);
 					let r = p?.name || e.name;
 					r.startsWith(n.name + " · ") && (r = r.slice(n.name.length + 3));
 					let i = document.createElement("span");
@@ -13049,30 +13158,30 @@ function Xu(e, t, n, r, i = {}) {
 					let a = document.createElement("strong");
 					a.textContent = t.value == null ? "—" : `${t.value.toFixed(1)}°`;
 					let o = document.createElement("small");
-					if (o.textContent = t.status === "recent" ? "°F · recent" : t.status === "stale" ? "°F · last recorded" : "No reading", d.node.replaceChildren(i, a, o), u.filter((t) => t.placement.room_id === e.placement.room_id).length > 1) {
+					if (o.textContent = t.status === "recent" ? "°F · recent" : t.status === "stale" ? "°F · last recorded" : "No reading", u.node.replaceChildren(i, a, o), d.filter((t) => t.placement.room_id === e.placement.room_id).length > 1) {
 						let t = document.createElement("small");
-						t.textContent = e.name, d.node.append(t);
+						t.textContent = e.name, u.node.append(t);
 					}
-					qu(d.node, l, e, 96), d.node.title = `${e.name} · ${e.timestamp || "Time unknown"} · open history`, d.node.setAttribute("aria-label", `${r}, ${t.value == null ? "no reading" : t.value.toFixed(1) + " degrees Fahrenheit"}, ${t.status}, open history`);
-				} else d.node.textContent = `${e.name} · ${h}${e.placement.mount === "pole-base" ? " · pole base" : ""}${e.stale ? " · stale" : ""}`;
+					ed(u.node, l, e, 96), u.node.title = `${e.name} · ${e.timestamp || "Time unknown"} · open history`, u.node.setAttribute("aria-label", `${r}, ${t.value == null ? "no reading" : t.value.toFixed(1) + " degrees Fahrenheit"}, ${t.status}, open history`);
+				} else u.node.textContent = `${e.name} · ${h}${e.placement.mount === "pole-base" ? " · pole base" : ""}${e.stale ? " · stale" : ""}`;
 			}
-			let p = Math.max(1, ...e.map((e) => Math.max(0, e[r] ?? 0)));
-			for (let t of A) {
+			let m = x(u && r === "temperature_f" ? c : null), h = Math.max(1, ...e.map((e) => Math.max(0, e[r] ?? 0)));
+			for (let t of N) {
 				let n = e.find((e) => e.id === t.id);
 				if (!n) continue;
 				t.node.textContent = n.name + (n[r] == null ? "" : ` · ${o(n[r], r)}`);
-				let i = ee.get(t.id).material;
-				i.color.copy(ee.get(t.id).userData.baseColor);
-				let a = h.get(t.id);
+				let i = P.get(t.id).material;
+				i.color.copy(P.get(t.id).userData.baseColor);
+				let a = g.get(t.id);
 				if (a && (a.mesh.visible = !1), r === "temperature_f") {
-					let e = Vu(n.temperature_f), t = e ? s.getPropertyValue(`--temperature-${e}`).trim() : s.getPropertyValue("--text-light").trim();
-					i.emissive.set(t), i.emissiveIntensity = e ? .55 : 0, e && i.color.set(t), a && e && (a.mesh.material.color.set(t), a.mesh.material.opacity = _(a.upper), a.mesh.visible = !0);
-				} else i.emissive.set(s.getPropertyValue("--olive-600").trim()), i.emissiveIntensity = n[r] == null ? 0 : .12 + .5 * Math.max(0, n[r]) / p;
+					let e = m.has(t.level) ? null : Vu(n.temperature_f), r = e ? s.getPropertyValue(`--temperature-${e}`).trim() : s.getPropertyValue("--text-light").trim();
+					i.emissive.set(r), i.emissiveIntensity = e ? .55 : 0, e && i.color.set(r), a && e && (a.mesh.material.color.set(r), a.mesh.material.opacity = v(a.upper), a.mesh.visible = !0);
+				} else i.emissive.set(s.getPropertyValue("--olive-600").trim()), i.emissiveIntensity = n[r] == null ? 0 : .12 + .5 * Math.max(0, n[r]) / h;
 			}
-			ae();
+			ce();
 		},
 		dispose() {
-			te = !0, ce.disconnect(), x.dispose(), document.removeEventListener("visibilitychange", ae), e.removeEventListener("pointerdown", ue), e.removeEventListener("pointerup", de);
+			ie = !0, ue.disconnect(), w.dispose(), document.removeEventListener("visibilitychange", ce), e.removeEventListener("pointerdown", pe), e.removeEventListener("pointerup", me);
 			let n = /* @__PURE__ */ new Set(), r = /* @__PURE__ */ new Set(), i = /* @__PURE__ */ new Set();
 			l.traverse((e) => {
 				e.geometry && n.add(e.geometry);
@@ -13087,39 +13196,39 @@ function Xu(e, t, n, r, i = {}) {
 }
 //#endregion
 //#region src/plan-edit.js
-var Zu = (e) => Math.round(e * 4) / 4, Qu = (e) => Math.max(-100, Math.min(100, Zu(e)));
-function $u(e, t, n, r, i) {
+var id = (e) => Math.round(e * 4) / 4, ad = (e) => Math.max(-100, Math.min(100, id(e)));
+function od(e, t, n, r, i) {
 	let a = e[t][n];
-	t === "rooms" ? (a.rect[0] = Qu(a.rect[0] + r), a.rect[1] = Qu(a.rect[1] + i)) : t === "furniture" ? a.pos = [Qu(a.pos[0] + r), Qu(a.pos[1] + i)] : t === "openings" && (r = Math.max(-100 - Math.min(a.from[0], a.to[0]), Math.min(100 - Math.max(a.from[0], a.to[0]), Zu(r))), i = Math.max(-100 - Math.min(a.from[1], a.to[1]), Math.min(100 - Math.max(a.from[1], a.to[1]), Zu(i))), a.from = [a.from[0] + r, a.from[1] + i], a.to = [a.to[0] + r, a.to[1] + i]);
+	t === "rooms" ? (a.rect[0] = ad(a.rect[0] + r), a.rect[1] = ad(a.rect[1] + i)) : t === "furniture" ? a.pos = [ad(a.pos[0] + r), ad(a.pos[1] + i)] : t === "openings" && (r = Math.max(-100 - Math.min(a.from[0], a.to[0]), Math.min(100 - Math.max(a.from[0], a.to[0]), id(r))), i = Math.max(-100 - Math.min(a.from[1], a.to[1]), Math.min(100 - Math.max(a.from[1], a.to[1]), id(i))), a.from = [a.from[0] + r, a.from[1] + i], a.to = [a.to[0] + r, a.to[1] + i]);
 }
-function ed(e, t, n) {
-	e.rect[2] = Math.max(.5, Math.min(50, Zu(t - e.rect[0]))), e.rect[3] = Math.max(.5, Math.min(50, Zu(n - e.rect[1])));
+function sd(e, t, n) {
+	e.rect[2] = Math.max(.5, Math.min(50, id(t - e.rect[0]))), e.rect[3] = Math.max(.5, Math.min(50, id(n - e.rect[1])));
 }
-function td(e, t, n) {
+function cd(e, t, n) {
 	return {
 		id: n,
 		name: "New room",
 		floor: "oak",
 		rect: [
-			Qu(Math.min(e[0], t[0])),
-			Qu(Math.min(e[1], t[1])),
-			Math.max(.5, Math.min(50, Zu(Math.abs(t[0] - e[0])))),
-			Math.max(.5, Math.min(50, Zu(Math.abs(t[1] - e[1]))))
+			ad(Math.min(e[0], t[0])),
+			ad(Math.min(e[1], t[1])),
+			Math.max(.5, Math.min(50, id(Math.abs(t[0] - e[0])))),
+			Math.max(.5, Math.min(50, id(Math.abs(t[1] - e[1]))))
 		]
 	};
 }
-function nd(e, t) {
+function ld(e, t) {
 	let n = new Set(t.rooms.map((e) => e.id));
 	return e.filter((e) => n.has(e.room_id));
 }
-function rd(e, t) {
+function ud(e, t) {
 	let [n, r, i, a] = t.rect;
-	return [Math.max(n, Math.min(n + i, Zu(e[0]))), Math.max(r, Math.min(r + a, Zu(e[1])))];
+	return [Math.max(n, Math.min(n + i, id(e[0]))), Math.max(r, Math.min(r + a, id(e[1])))];
 }
-function id(e, t, n, r) {
-	for (let i of e.filter((e) => e.room_id === t)) i.position = rd([i.position[0] + r.rect[0] - n[0], i.position[1] + r.rect[1] - n[1]], r);
+function dd(e, t, n, r) {
+	for (let i of e.filter((e) => e.room_id === t)) i.position = ud([i.position[0] + r.rect[0] - n[0], i.position[1] + r.rect[1] - n[1]], r);
 }
-function ad(e) {
+function fd(e) {
 	let t = {
 		sofa: 2.2,
 		coffeeTable: 1.1,
@@ -13143,7 +13252,7 @@ function ad(e) {
 }
 //#endregion
 //#region src/editor.js
-var od = "http://www.w3.org/2000/svg", sd = [
+var pd = "http://www.w3.org/2000/svg", md = [
 	"rug",
 	"sofa",
 	"armchair",
@@ -13164,15 +13273,15 @@ var od = "http://www.w3.org/2000/svg", sd = [
 	"desk",
 	"wardrobe",
 	"bookshelf"
-], cd = (e, t) => {
+], hd = (e, t) => {
 	let n = document.createElement(e);
 	return n.textContent = t, n;
-}, ld = (e, t, n = "") => {
-	let r = document.createElementNS(od, e);
+}, gd = (e, t, n = "") => {
+	let r = document.createElementNS(pd, e);
 	for (let [e, n] of Object.entries(t)) r.setAttribute(e, n);
 	return r.textContent = n, r;
 };
-function ud(e, { onSave: t, onDirty: n }) {
+function _d(e, { onSave: t, onDirty: n }) {
 	let r = (t) => e.querySelector(`[data-editor="${t}"]`), i = r("canvas"), a = r("inspector"), o = r("selection"), s, c, l = {
 		kind: "rooms",
 		index: 0
@@ -13188,10 +13297,10 @@ function ud(e, { onSave: t, onDirty: n }) {
 	function O(e, t) {
 		if (l.kind === "sensors") {
 			let n = v[l.index], r = c.rooms.find((e) => e.id === n.room_id);
-			n.position = rd([n.position[0] + e, n.position[1] + t], r);
+			n.position = ud([n.position[0] + e, n.position[1] + t], r);
 		} else {
 			let n = l.kind === "rooms" ? [...c.rooms[l.index].rect] : null;
-			$u(c, l.kind, l.index, e, t), n && id(v, c.rooms[l.index].id, n, c.rooms[l.index]);
+			od(c, l.kind, l.index, e, t), n && dd(v, c.rooms[l.index].id, n, c.rooms[l.index]);
 		}
 	}
 	function k() {
@@ -13204,20 +13313,20 @@ function ud(e, { onSave: t, onDirty: n }) {
 		u.push(T()), u = u.slice(-50), d = [];
 	}
 	function j(e) {
-		A(), e(), N(), k();
+		A(), e(), ee(), k();
 	}
-	function ee(e) {
+	function M(e) {
 		let t = new DOMPoint(e.clientX, e.clientY).matrixTransform(i.getScreenCTM().inverse());
-		return [Zu(t.x), Zu(t.y)];
+		return [id(t.x), id(t.y)];
 	}
-	function M() {
+	function N() {
 		if (a.replaceChildren(), !l) return;
 		let e = (l.kind === "sensors" ? v : c[l.kind])[l.index];
 		if (!e) return;
 		let t = (e, t, n, i) => {
-			let o = cd("label", e), s = document.createElement(i ? "select" : "input");
+			let o = hd("label", e), s = document.createElement(i ? "select" : "input");
 			if (i) for (let e of i) {
-				let t = cd("option", e);
+				let t = hd("option", e);
 				t.value = e, s.append(t);
 			}
 			else s.type = typeof t == "number" ? "number" : "text", s.type === "number" ? s.step = "0.25" : s.maxLength = 120;
@@ -13227,7 +13336,7 @@ function ud(e, { onSave: t, onDirty: n }) {
 			}), o.append(s), a.append(o);
 		};
 		if (l.kind === "sensors") {
-			a.append(cd("strong", D(e).name || e.sensor_id)), a.append(cd("small", e.source)), t("Height above floor (m)", e.height ?? .65, (t) => {
+			a.append(hd("strong", D(e).name || e.sensor_id)), a.append(hd("small", e.source)), t("Height above floor (m)", e.height ?? .65, (t) => {
 				e.height = Math.max(0, Math.min(6, t));
 			}), t("Mount", e.mount || "wall", (t) => {
 				e.mount = t;
@@ -13236,19 +13345,19 @@ function ud(e, { onSave: t, onDirty: n }) {
 				"ceiling",
 				"pole-base"
 			]);
-			let n = cd("label", "Sensor room"), r = document.createElement("select");
+			let n = hd("label", "Sensor room"), r = document.createElement("select");
 			r.setAttribute("aria-label", "Sensor room");
 			for (let e of c.rooms) {
-				let t = cd("option", e.name);
+				let t = hd("option", e.name);
 				t.value = e.id, r.append(t);
 			}
 			r.value = e.room_id, r.addEventListener("change", () => j(() => {
 				e.room_id = r.value;
 				let t = c.rooms.find((e) => e.id === r.value);
-				e.position = rd([t.rect[0] + t.rect[2] / 2, t.rect[1] + t.rect[3] / 2], t);
+				e.position = ud([t.rect[0] + t.rect[2] / 2, t.rect[1] + t.rect[3] / 2], t);
 			})), n.append(r), a.append(n), ["Sensor X (m)", "Sensor Z (m)"].forEach((n, r) => t(n, e.position[r], (t) => {
-				e.position[r] = t, e.position = rd(e.position, c.rooms.find((t) => t.id === e.room_id));
-			})), a.append(cd("small", "Drag the marker inside its room, or change its room above. This never moves or controls the physical device."));
+				e.position[r] = t, e.position = ud(e.position, c.rooms.find((t) => t.id === e.room_id));
+			})), a.append(hd("small", "Drag the marker inside its room, or change its room above. This never moves or controls the physical device."));
 		} else if (l.kind === "rooms") t("Room name", e.name, (t) => {
 			e.name = t;
 		}), t("Level", Nu(e, c), (t) => {
@@ -13260,7 +13369,7 @@ function ud(e, { onSave: t, onDirty: n }) {
 			"Depth (m)"
 		].forEach((n, r) => t(n, e.rect[r], (t) => {
 			let n = [...e.rect];
-			e.rect[r] = r < 2 ? Math.max(-100, Math.min(100, t)) : Math.max(.5, Math.min(50, t)), id(v, e.id, n, e);
+			e.rect[r] = r < 2 ? Math.max(-100, Math.min(100, t)) : Math.max(.5, Math.min(50, t)), dd(v, e.id, n, e);
 		})), t("Floor material", e.floor, (t) => {
 			e.floor = t;
 		}, [
@@ -13268,19 +13377,19 @@ function ud(e, { onSave: t, onDirty: n }) {
 			"walnut",
 			"tile",
 			"stone"
-		]), a.append(cd("small", "Drag the room to move it; drag its corner to resize. Openings and furniture move independently."));
+		]), a.append(hd("small", "Drag the room to move it; drag its corner to resize. Openings and furniture move independently."));
 		else if (l.kind === "furniture") {
 			t("Furniture type", e.type, (t) => {
 				e.type = t;
-			}, sd), ["X (m)", "Z (m)"].forEach((n, r) => t(n, e.pos[r], (t) => {
+			}, md), ["X (m)", "Z (m)"].forEach((n, r) => t(n, e.pos[r], (t) => {
 				e.pos[r] = Math.max(-100, Math.min(100, t));
 			})), t("Rotation", e.rot || 0, (t) => {
 				e.rot = Math.max(-360, Math.min(360, t));
 			});
-			for (let [n, r] of ad(e)) t(`Furniture ${n}`, r, (t) => {
+			for (let [n, r] of fd(e)) t(`Furniture ${n}`, r, (t) => {
 				e[n] = Math.max(.3, Math.min(10, t));
 			});
-			a.append(cd("small", "Only dimensions supported by this furniture template are editable."));
+			a.append(hd("small", "Only dimensions supported by this furniture template are editable."));
 		} else {
 			t("Opening type", e.type, (t) => {
 				e.type = t;
@@ -13295,14 +13404,14 @@ function ud(e, { onSave: t, onDirty: n }) {
 				e.to = t === "horizontal" ? [Math.min(100, e.from[0] + n), e.from[1]] : [e.from[0], Math.min(100, e.from[1] + n)];
 			}, ["horizontal", "vertical"]), ["X (m)", "Z (m)"].forEach((n, r) => t(n, e.from[r], (t) => {
 				let n = t - e.from[r];
-				$u(c, "openings", l.index, r === 0 ? n : 0, r === 1 ? n : 0);
+				od(c, "openings", l.index, r === 0 ? n : 0, r === 1 ? n : 0);
 			})), t("Opening length", Math.abs(e.to[0] - e.from[0]) + Math.abs(e.to[1] - e.from[1]), (t) => {
 				let r = Math.max(.5, Math.min(10, t));
 				e.to = n ? [Math.min(100, e.from[0] + r), e.from[1]] : [e.from[0], Math.min(100, e.from[1] + r)];
 			});
 		}
 	}
-	function N(e = !0, t = !0) {
+	function ee(e = !0, t = !0) {
 		if (l && !w(l.kind, (l.kind === "sensors" ? v : c[l.kind])[l.index])) {
 			let e = c.rooms.findIndex(S);
 			l = e < 0 ? null : {
@@ -13331,81 +13440,81 @@ function ud(e, { onSave: t, onDirty: n }) {
 			"openings"
 		]) c[e].forEach((t, n) => {
 			if (!S(t)) return;
-			let r = l?.kind === e && l.index === n, a = ld("g", {
+			let r = l?.kind === e && l.index === n, a = gd("g", {
 				"data-kind": e,
 				"data-index": n,
 				class: r ? "selected" : ""
 			}), s, c;
-			e === "rooms" ? ([s, c] = t.rect, a.append(ld("rect", {
+			e === "rooms" ? ([s, c] = t.rect, a.append(gd("rect", {
 				x: s,
 				y: c,
 				width: t.rect[2],
 				height: t.rect[3],
 				class: "editor-room"
-			})), a.append(ld("text", {
+			})), a.append(gd("text", {
 				x: s + t.rect[2] / 2,
 				y: c + t.rect[3] / 2,
 				class: "editor-name"
-			}, t.name)), r && a.append(ld("circle", {
+			}, t.name)), r && a.append(gd("circle", {
 				cx: s + t.rect[2],
 				cy: c + t.rect[3],
 				r: .22,
 				"data-resize": "true",
 				class: "editor-handle"
-			}))) : e === "furniture" ? ([s, c] = t.pos, a.append(ld("rect", {
+			}))) : e === "furniture" ? ([s, c] = t.pos, a.append(gd("rect", {
 				x: s - .4,
 				y: c - .3,
 				width: .8,
 				height: .6,
 				class: "editor-furniture",
 				transform: `rotate(${t.rot || 0},${s},${c})`
-			})), a.append(ld("text", {
+			})), a.append(gd("text", {
 				x: s,
 				y: c - .5,
 				class: "editor-name"
-			}, t.type))) : a.append(ld("line", {
+			}, t.type))) : a.append(gd("line", {
 				x1: t.from[0],
 				y1: t.from[1],
 				x2: t.to[0],
 				y2: t.to[1],
 				class: "editor-opening"
 			})), i.append(a);
-			let u = cd("option", `${e === "rooms" ? "Room" : e === "furniture" ? "Furniture" : "Opening"}: ${t.name || t.type}`);
+			let u = hd("option", `${e === "rooms" ? "Room" : e === "furniture" ? "Furniture" : "Opening"}: ${t.name || t.type}`);
 			u.value = `${e}:${n}`, o.append(u);
 		});
 		v.forEach((e, t) => {
 			if (!w("sensors", e)) return;
-			let n = ld("g", {
+			let n = gd("g", {
 				"data-kind": "sensors",
 				"data-index": t,
 				class: l?.kind === "sensors" && l.index === t ? "selected" : ""
 			});
-			n.append(ld("circle", {
+			n.append(gd("circle", {
 				cx: e.position[0],
 				cy: e.position[1],
 				r: .19,
 				class: "editor-sensor"
-			})), n.append(ld("text", {
+			})), n.append(gd("text", {
 				x: e.position[0],
 				y: e.position[1] - .4,
 				class: "editor-name"
 			}, D(e).name || e.sensor_id)), i.append(n);
-			let r = cd("option", `Sensor: ${D(e).name || e.sensor_id}`);
+			let r = hd("option", `Sensor: ${D(e).name || e.sensor_id}`);
 			r.value = `sensors:${t}`, o.append(r);
-		}), o.value = l ? `${l.kind}:${l.index}` : "", r("remove").disabled = !l, t && M();
+		}), o.value = l ? `${l.kind}:${l.index}` : "", r("remove").disabled = !l, t && N();
 	}
 	function P(e, t) {
 		l = {
 			kind: e,
 			index: t
-		}, N(!1);
+		}, ee(!1);
 	}
 	return o.addEventListener("change", () => {
 		let [e, t] = o.value.split(":");
 		P(e, Number(t));
 	}), i.addEventListener("pointerdown", (e) => {
 		if (g || _ || !c || e.button !== 0) return;
-		let t = ee(e), n = e.target.closest("[data-kind]");
+		let t = M(e), n = e.target.closest("[data-kind]");
 		if (b) {
 			let i = n?.dataset.kind === "rooms" ? c.rooms[Number(n.dataset.index)] : null;
 			if (!i) {
@@ -13422,7 +13531,7 @@ function ud(e, { onSave: t, onDirty: n }) {
 				})), v[e] = {
 					...v[e],
 					room_id: i.id,
-					position: rd(t, i)
+					position: ud(t, i)
 				}, l = {
 					kind: "sensors",
 					index: e
@@ -13435,7 +13544,7 @@ function ud(e, { onSave: t, onDirty: n }) {
 					return;
 				}
 				c.rooms.push({
-					...td(t, t, crypto.randomUUID()),
+					...cd(t, t, crypto.randomUUID()),
 					level: x
 				}), l = {
 					kind: "rooms",
@@ -13450,24 +13559,24 @@ function ud(e, { onSave: t, onDirty: n }) {
 				original: T(),
 				draw: p,
 				resize: e.target.hasAttribute("data-resize")
-			}, i.setPointerCapture(e.pointerId), N(!1), e.preventDefault();
+			}, i.setPointerCapture(e.pointerId), ee(!1), e.preventDefault();
 		}
 	}), i.addEventListener("pointermove", (e) => {
 		if (!f) return;
-		let t = ee(e);
+		let t = M(e);
 		if (E(structuredClone(f.original)), f.draw) c.rooms[l.index] = {
-			...td(f.start, t, c.rooms[l.index].id),
+			...cd(f.start, t, c.rooms[l.index].id),
 			level: x
 		};
 		else if (f.resize) {
 			let e = c.rooms[l.index], n = [...e.rect];
-			ed(e, ...t), id(v, e.id, n, e);
+			sd(e, ...t), dd(v, e.id, n, e);
 		} else O(t[0] - f.start[0], t[1] - f.start[1]);
-		N(!1, !1);
+		ee(!1, !1);
 	}), i.addEventListener("pointerup", () => {
-		f && (f = null, p = !1, r("draw").setAttribute("aria-pressed", "false"), N(), k());
+		f && (f = null, p = !1, r("draw").setAttribute("aria-pressed", "false"), ee(), k());
 	}), i.addEventListener("pointercancel", () => {
-		f && (E(u.pop()), f = null, p = !1, N(), k());
+		f && (E(u.pop()), f = null, p = !1, ee(), k());
 	}), i.addEventListener("keydown", (e) => {
 		let t = {
 			ArrowLeft: [-.25, 0],
@@ -13492,7 +13601,7 @@ function ud(e, { onSave: t, onDirty: n }) {
 			})), v[n] = {
 				...v[n],
 				room_id: t.id,
-				position: rd([t.rect[0] + t.rect[2] / 2, t.rect[1] + t.rect[3] / 2], t)
+				position: ud([t.rect[0] + t.rect[2] / 2, t.rect[1] + t.rect[3] / 2], t)
 			}, l = {
 				kind: "sensors",
 				index: n
@@ -13503,7 +13612,7 @@ function ud(e, { onSave: t, onDirty: n }) {
 	}), r("add-room").addEventListener("click", () => {
 		c.rooms.length >= 64 || j(() => {
 			c.rooms.push({
-				...td([0, 0], [3, 3], crypto.randomUUID()),
+				...cd([0, 0], [3, 3], crypto.randomUUID()),
 				level: x
 			}), l = {
 				kind: "rooms",
@@ -13558,19 +13667,19 @@ function ud(e, { onSave: t, onDirty: n }) {
 		u.length && (d.push(T()), E(u.pop()), l = {
 			kind: "rooms",
 			index: 0
-		}, N(), k());
+		}, ee(), k());
 	}), r("redo").addEventListener("click", () => {
 		d.length && (u.push(T()), E(d.pop()), l = {
 			kind: "rooms",
 			index: 0
-		}, N(), k());
+		}, ee(), k());
 	}), r("name").addEventListener("change", () => {
 		let e = r("name").value.trim();
 		e && j(() => {
 			c.name = e;
 		});
 	}), r("save").addEventListener("click", async () => {
-		r("save").disabled = !0, await t(structuredClone(c), nd(s.bindings, c), structuredClone(v)) || k();
+		r("save").disabled = !0, await t(structuredClone(c), ld(s.bindings, c), structuredClone(v)) || k();
 	}), {
 		get dirty() {
 			return h;
@@ -13579,7 +13688,7 @@ function ud(e, { onSave: t, onDirty: n }) {
 			x = e === "all" ? Mu(c)[0].id : e, f = null, p = !1, b = !1, r("draw").setAttribute("aria-pressed", "false"), r("place-sensor").setAttribute("aria-pressed", "false"), l = {
 				kind: "rooms",
 				index: c.rooms.findIndex(S)
-			}, l.index < 0 && (l = null), r("status").textContent = `Editing ${Mu(c).find((e) => e.id === x).name}. Changes remain drafts until saved.`, N();
+			}, l.index < 0 && (l = null), r("status").textContent = `Editing ${Mu(c).find((e) => e.id === x).name}. Changes remain drafts until saved.`, ee();
 		},
 		setConfig(e, t = []) {
 			s = e, c = structuredClone(e.plan), v = structuredClone(e.sensors || []), m = JSON.stringify({
@@ -13588,14 +13697,14 @@ function ud(e, { onSave: t, onDirty: n }) {
 			}), u = [], d = [], l = {
 				kind: "rooms",
 				index: 0
-			}, g = !1, f = null, p = !1, b = !1, r("draw").setAttribute("aria-pressed", "false"), r("place-sensor").setAttribute("aria-pressed", "false"), r("name").value = c.name, r("status").textContent = "Drag rooms, furniture or sensors. Save to update the 3D view.", this.refreshSensors(t), N(), k();
+			}, g = !1, f = null, p = !1, b = !1, r("draw").setAttribute("aria-pressed", "false"), r("place-sensor").setAttribute("aria-pressed", "false"), r("name").value = c.name, r("status").textContent = "Drag rooms, furniture or sensors. Save to update the 3D view.", this.refreshSensors(t), ee(), k();
 		},
 		refreshSensors(e) {
 			y = e;
 			let t = r("sensor-picker"), n = t.value;
 			t.replaceChildren();
 			for (let e of y) {
-				let n = cd("option", `${e.name} · ${e.source}${e.stale ? " · last recorded" : ""}`);
+				let n = hd("option", `${e.name} · ${e.source}${e.stale ? " · last recorded" : ""}`);
 				n.value = Au(e), t.append(n);
 			}
 			y.some((e) => Au(e) === n) && (t.value = n), r("place-sensor").disabled = r("center-sensor").disabled = g || !y.length;
@@ -13610,34 +13719,34 @@ function ud(e, { onSave: t, onDirty: n }) {
 }
 //#endregion
 //#region src/mains-chart.js
-var dd = 960, fd = 270, pd = 64, md = 18, hd = [
+var vd = 960, yd = 270, bd = 64, xd = 18, Sd = [
 	"Main",
 	"Mains_A",
 	"Mains_B"
 ];
-function gd(e) {
+function Cd(e) {
 	let t = [], n = [];
 	for (let r = 0; r < e.length; r++) e[r] == null ? (n.length && t.push(n), n = []) : n.push([r, e[r]]);
 	return n.length && t.push(n), t;
 }
-function _d(e) {
+function wd(e) {
 	if (e.interval_seconds !== 60 || !Number.isFinite(Date.parse(e.start)) || Date.parse(e.end) - Date.parse(e.start) !== 864e5 || e.series?.length !== 3) throw Error("Invalid mains chart window");
 	let t = [];
 	e.series.forEach((e, n) => {
-		if (e.channel_name !== hd[n] || e.values.length !== 1440 || e.values.some((e) => e !== null && !Number.isFinite(e))) throw Error("Invalid mains chart values");
+		if (e.channel_name !== Sd[n] || e.values.length !== 1440 || e.values.some((e) => e !== null && !Number.isFinite(e))) throw Error("Invalid mains chart values");
 		t.push(...e.values.filter((e) => e !== null));
 	});
-	let n = Math.min(0, ...t), r = Math.max(1, ...t), i = (e) => pd + e / 1440 * 876, a = (e) => md + (r - e) / (r - n) * 204;
+	let n = Math.min(0, ...t), r = Math.max(1, ...t), i = (e) => bd + e / 1440 * 876, a = (e) => xd + (r - e) / (r - n) * 204;
 	return {
 		min: n,
 		max: r,
 		x: i,
 		y: a,
 		empty: !t.length,
-		paths: e.series.map((e) => gd(e.values).map((e) => e.map(([e, t], n) => `${n ? "L" : "M"}${i(e).toFixed(2)},${a(t).toFixed(2)}`).join(" ") + (e.length === 1 ? " l0.01,0" : "")).join(" "))
+		paths: e.series.map((e) => Cd(e.values).map((e) => e.map(([e, t], n) => `${n ? "L" : "M"}${i(e).toFixed(2)},${a(t).toFixed(2)}`).join(" ") + (e.length === 1 ? " l0.01,0" : "")).join(" "))
 	};
 }
-function vd(e, t) {
+function Td(e, t) {
 	if (e.hidden = !t, !t) return;
 	e.replaceChildren();
 	let n = (e, t) => {
@@ -13645,7 +13754,7 @@ function vd(e, t) {
 		return n.textContent = t, n;
 	}, r;
 	try {
-		r = _d(t);
+		r = wd(t);
 	} catch {
 		e.append(n("p", "Mains history chart unavailable: invalid recorded history."));
 		return;
@@ -13660,7 +13769,7 @@ function vd(e, t) {
 		return;
 	}
 	let a = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-	a.setAttribute("viewBox", `0 0 ${dd} ${fd}`), a.setAttribute("role", "img"), a.setAttribute("aria-label", "24-hour Total, Leg A and Leg B power history. Missing minutes break each line. Use the minute slider for exact values.");
+	a.setAttribute("viewBox", `0 0 ${vd} ${yd}`), a.setAttribute("role", "img"), a.setAttribute("aria-label", "24-hour Total, Leg A and Leg B power history. Missing minutes break each line. Use the minute slider for exact values.");
 	let o = (e, t, n) => {
 		let r = document.createElementNS(a.namespaceURI, e);
 		for (let [e, n] of Object.entries(t)) r.setAttribute(e, n);
@@ -13669,7 +13778,7 @@ function vd(e, t) {
 	for (let e = 0; e <= 4; e++) {
 		let t = r.min + (r.max - r.min) * e / 4, n = r.y(t);
 		o("line", {
-			x1: pd,
+			x1: bd,
 			x2: 940,
 			y1: n,
 			y2: n,
@@ -13693,7 +13802,7 @@ function vd(e, t) {
 		d: r.paths[t],
 		class: `mains-line mains-line-${e.channel_name}`,
 		"data-channel": e.channel_name,
-		"data-segments": gd(e.values).length
+		"data-segments": Cd(e.values).length
 	})), e.append(a);
 	let l = n("label", "Inspect minute "), u = document.createElement("input");
 	u.type = "range", u.min = "0", u.max = "1439", u.step = "1", u.value = e.dataset.minute || "1439", u.setAttribute("aria-label", "Mains history minute"), l.append(u), e.append(l);
@@ -13711,24 +13820,24 @@ function vd(e, t) {
 		d.textContent = `${r} · ` + t.series.map((e) => `${e.name}: ${e.values[n] === null ? "Missing" : `${Math.round(e.values[n]).toLocaleString()} W`}`).join(" · "), u.setAttribute("aria-valuetext", d.textContent);
 	};
 	u.addEventListener("input", () => f(Number(u.value))), a.addEventListener("pointermove", (e) => {
-		let t = a.getBoundingClientRect(), n = (e.clientX - t.left) / t.width * dd;
-		f(Math.max(0, Math.min(1439, Math.round((n - pd) / 876 * 1440))));
+		let t = a.getBoundingClientRect(), n = (e.clientX - t.left) / t.width * vd;
+		f(Math.max(0, Math.min(1439, Math.round((n - bd) / 876 * 1440))));
 	}), f(Number(u.value)), e.append(n("small", `Window: ${c(0).toLocaleString()} – ${new Date(t.end).toLocaleString()}. Recorded history remains visible if the live feed disconnects.`));
 }
 //#endregion
 //#region src/main.js
-var Q = (e) => document.getElementById(`home3d-${e}`), yd = (e, t) => e == null ? "Unknown" : t === "temperature_f" ? `${e.toFixed(1)} °F` : t === "watts" ? `${Math.round(e).toLocaleString()} W` : t === "kwh_24h" ? `${e.toFixed(2)} kWh` : `$${e.toFixed(2)}`, bd, $, xd, Sd, Cd = !1, wd = !1, Td = !1, Ed, Dd = 0, Od = !1, kd = new URLSearchParams(location.search).get("level") || "", Ad = null, jd = null, Md = null, Nd = 0;
+var Q = (e) => document.getElementById(`home3d-${e}`), Ed = (e, t) => e == null ? "Unknown" : t === "temperature_f" ? `${e.toFixed(1)} °F` : t === "watts" ? `${Math.round(e).toLocaleString()} W` : t === "kwh_24h" ? `${e.toFixed(2)} kWh` : `$${e.toFixed(2)}`, Dd, $, Od, kd, Ad = !1, jd = !1, Md = !1, Nd, Pd = 0, Fd = !1, Id = new URLSearchParams(location.search).get("level") || "", Ld = null, Rd = null, zd = null, Bd = 0;
 new URLSearchParams(location.search).get("metric") === "temperature_f" && (Q("metric").value = "temperature_f");
-var Pd = document.getElementById("home3d-editor"), Fd = ud(Pd, {
+var Vd = document.getElementById("home3d-editor"), Hd = _d(Vd, {
 	onSave: async (e, t, n) => {
-		let r = await Jd(e, nd(Yd(), e), n);
-		return r || (Pd.querySelector("[data-editor=\"status\"]").textContent = Q("save-status").textContent), r;
+		let r = await tf(e, ld(nf(), e), n);
+		return r || (Vd.querySelector("[data-editor=\"status\"]").textContent = Q("save-status").textContent), r;
 	},
 	onDirty: (e) => {
-		Q("save").disabled = e || Td || !Cd;
+		Q("save").disabled = e || Md || !Ad;
 	}
 });
-async function Id(e, t = {}) {
+async function Ud(e, t = {}) {
 	let n = await fetch(`/api/house-control/${e}`, {
 		cache: "no-store",
 		signal: AbortSignal.timeout(1e4),
@@ -13739,112 +13848,119 @@ async function Id(e, t = {}) {
 	if (!n.ok) throw Error(r.error || `Collector request failed (${n.status})`);
 	return r;
 }
-function Ld(e, t, n) {
+function Wd(e, t, n) {
 	let r = document.createElement(e);
 	return r.textContent = t, n && (r.className = n), r;
 }
-function Rd() {
-	let e = Fu(bd.plan, kd), t = Q("metric").value, n = t === "temperature_f" && Ad && jd !== null, r = n ? Uu(Ad, jd) : $.sensors, i = Hu($.rooms, r);
-	if (Q("temperature-controls").hidden = t !== "temperature_f", Q("temperature-time-label").textContent = n ? `Recorded ${new Date(Ad.times[jd]).toLocaleString()} · ${Ad.seconds / 60}-minute observation means; gaps are unknown` : "Live recorded temperatures · Scroll the timeline to look back", Q("status").textContent = `${$.online ? "Collector live" : "Collector offline or readings stale"} · Whole home: ${yd($.current_watts, "watts")} · Last reading: ${$.last_reading || "none"}`, $.sensor_sync) {
+function Gd() {
+	let e = Fu(Dd.plan, Id), t = Q("metric").value, n = t === "temperature_f" && Ld && Rd !== null, r = n ? Uu(Ld, Rd) : $.sensors, i = Hu($.rooms, r);
+	if (Q("temperature-controls").hidden = t !== "temperature_f", Q("temperature-time-label").textContent = n ? `Recorded ${new Date(Ld.times[Rd]).toLocaleString()} · ${Ld.seconds / 60}-minute observation means; gaps are unknown` : "Live recorded temperatures · Scroll the timeline to look back", Q("status").textContent = `${$.online ? "Collector live" : "Collector offline or readings stale"} · Whole home: ${Ed($.current_watts, "watts")} · Last reading: ${$.last_reading || "none"}`, $.sensor_sync) {
 		let e = $.sensor_sync.ok && $.online, t = document.getElementById("nav-status-label"), n = document.getElementById("nav-status-dot");
-		t && (t.textContent = e ? "SER8 live" : "SER8 power stale or unavailable"), n && (n.className = `status-dot ${e ? "live" : "stale"}`), Q("status").textContent = `Local preview · SER8 feed ${$.sensor_sync.ok ? "connected" : "unavailable; retained values are stale"} · Whole home: ${yd($.current_watts, "watts")} · Power ${$.online ? "recent" : "stale or unavailable"} · Last reading: ${$.last_reading || "none"} · Last refresh: ${$.sensor_sync.last_success || "none"}`;
+		t && (t.textContent = e ? "SER8 live" : "SER8 power stale or unavailable"), n && (n.className = `status-dot ${e ? "live" : "stale"}`), Q("status").textContent = `Local preview · SER8 feed ${$.sensor_sync.ok ? "connected" : "unavailable; retained values are stale"} · Whole home: ${Ed($.current_watts, "watts")} · Power ${$.online ? "recent" : "stale or unavailable"} · Last reading: ${$.last_reading || "none"} · Last refresh: ${$.sensor_sync.last_success || "none"}`;
 	}
 	let a = Q("mains");
-	a.replaceChildren(), vd(Q("mains-history"), $.mains_history), Q("mains-section").hidden = t === "temperature_f" || !$.mains?.length, Q("mains-history").hidden = t === "temperature_f", Q("room-title").textContent = t === "temperature_f" ? "Room temperatures" : "Mapped circuit totals", Q("room-description").textContent = t === "temperature_f" ? "Only placed room sensors supply temperature colors. Rooms without a reading stay unknown." : "Whole circuits assigned to a room; not measured room consumption. Shared circuits cannot be split between rooms.", Q("recording-basis").hidden = t === "temperature_f";
+	a.replaceChildren(), Td(Q("mains-history"), $.mains_history), Q("mains-section").hidden = t === "temperature_f" || !$.mains?.length, Q("mains-history").hidden = t === "temperature_f", Q("room-title").textContent = t === "temperature_f" ? "Room temperatures" : "Mapped circuit totals", Q("room-description").textContent = t === "temperature_f" ? "Only placed room sensors supply temperature colors. Rooms without a reading stay unknown." : "Whole circuits assigned to a room; not measured room consumption. Shared circuits cannot be split between rooms.", Q("recording-basis").hidden = t === "temperature_f";
 	for (let e of $.mains || []) {
-		let t = Ld("article", "", "home3d-sensor");
-		t.append(Ld("strong", e.name), Ld("span", yd(e.watts, "watts")), Ld("small", `${yd(e.kwh_24h, "kwh_24h")} · ${yd(e.cost_24h, "cost_24h")} recorded / 24h`), Ld("small", `Last value: ${e.timestamp}${e.watts == null ? " · live power unavailable" : ""}`), Ld("small", e.source || "SER8 recorded data")), e.observed_minutes != null && t.append(Ld("small", `Coverage: ${e.observed_minutes}/${e.expected_minutes} minutes · ${e.complete ? "complete 24 hours" : "partial recorded total"}`)), a.append(t);
+		let t = Wd("article", "", "home3d-sensor");
+		t.append(Wd("strong", e.name), Wd("span", Ed(e.watts, "watts")), Wd("small", `${Ed(e.kwh_24h, "kwh_24h")} · ${Ed(e.cost_24h, "cost_24h")} recorded / 24h`), Wd("small", `Last value: ${e.timestamp}${e.watts == null ? " · live power unavailable" : ""}`), Wd("small", e.source || "SER8 recorded data")), e.observed_minutes != null && t.append(Wd("small", `Coverage: ${e.observed_minutes}/${e.expected_minutes} minutes · ${e.complete ? "complete 24 hours" : "partial recorded total"}`)), a.append(t);
 	}
 	Q("recording-basis").textContent = $.circuit_history_basis || "Circuit totals are recorded observations; gaps are not estimated.";
 	let o = Q("rooms");
 	o.replaceChildren();
 	for (let r of i.filter((t) => e.has(t.id))) {
-		let e = Ld("button", "", "home3d-room");
-		e.type = "button", e.dataset.roomId = r.id, t === "temperature_f" && (e.dataset.band = Vu(r.temperature_f) || "unknown"), e.append(Ld("strong", r.name), Ld("span", yd(r[t], t)), ...t === "temperature_f" ? [Ld("small", r.temperature_sensor_count ? `${r.temperature_sensor_count} room sensor(s) · ${n ? "recorded observation" : "recent observation"}` : "No fresh room reading · no temperature inferred")] : [Ld("small", `${r.mapped_circuits} mapped · ${r.reporting_circuits} reporting`), Ld("small", `${yd(r.kwh_24h, "kwh_24h")} · ${yd(r.cost_24h, "cost_24h")} recorded / 24h`)]), e.addEventListener("click", () => Ud(r.id)), o.append(e);
+		let e = Wd("button", "", "home3d-room");
+		e.type = "button", e.dataset.roomId = r.id, t === "temperature_f" && (e.dataset.band = Vu(r.temperature_f) || "unknown"), e.append(Wd("strong", r.name), Wd("span", Ed(r[t], t)), ...t === "temperature_f" ? [Wd("small", r.temperature_sensor_count ? `${r.temperature_sensor_count} room sensor(s) · ${n ? "recorded observation" : "recent observation"}` : "No fresh room reading · no temperature inferred")] : [Wd("small", `${r.mapped_circuits} mapped · ${r.reporting_circuits} reporting`), Wd("small", `${Ed(r.kwh_24h, "kwh_24h")} · ${Ed(r.cost_24h, "cost_24h")} recorded / 24h`)]), e.addEventListener("click", () => Xd(r.id)), o.append(e);
 	}
 	let s = Q("sensors");
-	s.replaceChildren(), $.sensors.length || s.append(Ld("p", "No recorded sensors yet. Existing Aqara, climate and EcoQube observations appear here automatically."));
+	s.replaceChildren(), $.sensors.length || s.append(Wd("p", "No recorded sensors yet. Existing Aqara, climate and EcoQube observations appear here automatically."));
 	for (let t of r.filter((t) => !t.placement || e.has(t.placement.room_id))) {
-		let e = Ld("article", "", "home3d-sensor");
+		let e = Wd("article", "", "home3d-sensor");
 		e.dataset.sensorSource = t.source;
-		let r = bd.plan.rooms.find((e) => e.id === t.placement?.room_id);
-		e.append(Ld("strong", t.name), Ld("span", ju(t)), Ld("small", `${t.source} · ${r?.name || "Unplaced"} · ${n ? "History bucket" : t.stale ? "Last recorded (stale)" : "Recent observation"}${t.placement?.mount === "pole-base" ? " · pole base" : ""}`), Ld("small", t.timestamp ? new Date(t.timestamp).toLocaleString() : "No observation available"), ...t.measurement_time_known === !1 ? [Ld("small", "Controller observation; sensor measurement time unknown")] : []), s.append(e);
+		let r = Dd.plan.rooms.find((e) => e.id === t.placement?.room_id);
+		e.append(Wd("strong", t.name), Wd("span", ju(t)), Wd("small", `${t.source} · ${r?.name || "Unplaced"} · ${n ? "History bucket" : t.stale ? "Last recorded (stale)" : "Recent observation"}${t.placement?.mount === "pole-base" ? " · pole base" : ""}`), Wd("small", t.timestamp ? new Date(t.timestamp).toLocaleString() : "No observation available"), ...t.measurement_time_known === !1 ? [Wd("small", "Controller observation; sensor measurement time unknown")] : []), s.append(e);
 	}
-	Fd.refreshSensors($.sensors), xd?.update(i, t, yd, r);
+	Hd.refreshSensors($.sensors);
+	let c = t === "temperature_f" && Q("temperature-field").checked;
+	if (Q("temperature-field-note").hidden = !c, c) {
+		Q("room-description").textContent = "Cards show placed room sensors only. Colors on the plan are estimates.";
+		let e = Ku(Dd.plan, r), t = Mu(Dd.plan).filter((e) => Id === "all" || e.id === Id).filter((t) => e.has(t.id)).map((e) => e.name);
+		Q("temperature-field-note").textContent = (t.length ? `Estimated on ${t.join(", ")}. ` : "No estimate to draw. ") + "It needs two placed sensors with fresh readings on the same floor. Walls and doors are ignored, and areas over 8 meters from a sensor stay neutral.";
+	}
+	Od?.update(i, t, Ed, r, null, c);
 }
-async function zd() {
-	let e = ++Nd, t = new URLSearchParams({ window: Q("temperature-window").value });
-	Md && t.set("end", Md);
+async function Kd() {
+	let e = ++Bd, t = new URLSearchParams({ window: Q("temperature-window").value });
+	zd && t.set("end", zd);
 	try {
-		let n = await Id(`temperatures?${t}`);
-		if (e !== Nd) return;
-		if (n.revision !== bd.revision) throw Error("Floor plan changed; reload the saved plan.");
-		Ad = n;
+		let n = await Ud(`temperatures?${t}`);
+		if (e !== Bd) return;
+		if (n.revision !== Dd.revision) throw Error("Floor plan changed; reload the saved plan.");
+		Ld = n;
 		let r = Q("temperature-time");
-		r.disabled = !1, r.max = n.times.length - 1, r.value = n.times.length - 1, Md && (jd = n.times.length - 1), Q("temperature-newer").disabled = !Md, Rd();
+		r.disabled = !1, r.max = n.times.length - 1, r.value = n.times.length - 1, zd && (Rd = n.times.length - 1), Q("temperature-newer").disabled = !zd, Gd();
 	} catch (t) {
-		e === Nd && (Q("temperature-time-label").textContent = `History unavailable: ${t.message}`);
+		e === Bd && (Q("temperature-time-label").textContent = `History unavailable: ${t.message}`);
 	}
 }
-function Bd(e) {
-	if (!Ad) return;
-	let t = Date.parse(Ad.end) - Date.parse(Ad.start), n = Date.parse(Ad.end) + e * t;
-	Md = n >= Date.now() - 6e4 ? null : new Date(n).toISOString(), jd = Md ? 0 : null, zd();
+function qd(e) {
+	if (!Ld) return;
+	let t = Date.parse(Ld.end) - Date.parse(Ld.start), n = Date.parse(Ld.end) + e * t;
+	zd = n >= Date.now() - 6e4 ? null : new Date(n).toISOString(), Rd = zd ? 0 : null, Kd();
 }
-function Vd() {
-	let e = Mu(bd.plan), t = Q("level");
-	kd !== "all" && !e.some((e) => e.id === kd) && (kd = e[0].id), t.replaceChildren();
+function Jd() {
+	let e = Mu(Dd.plan), t = Q("level");
+	Id !== "all" && !e.some((e) => e.id === Id) && (Id = e[0].id), t.replaceChildren();
 	for (let n of [...e, {
 		id: "all",
 		name: "All floors · stacked"
 	}]) {
-		let e = Ld("option", n.name);
+		let e = Wd("option", n.name);
 		e.value = n.id, t.append(e);
 	}
-	t.value = kd;
+	t.value = Id;
 }
-function Hd() {
-	if (!bd || !$) return;
-	kd = Q("level").value;
+function Yd() {
+	if (!Dd || !$) return;
+	Id = Q("level").value;
 	let e = new URL(location.href);
-	e.searchParams.set("level", kd), history.replaceState(null, "", e), xd?.setLevel(kd), Fd.setLevel(kd), Rd();
+	e.searchParams.set("level", Id), history.replaceState(null, "", e), Od?.setLevel(Id), Hd.setLevel(Id), Gd();
 }
-function Ud(e) {
+function Xd(e) {
 	for (let t of Q("rooms").children) t.setAttribute("aria-pressed", String(t.dataset.roomId === e));
 	let t = $.rooms.find((t) => t.id === e);
 	t && (Q("save-status").textContent = `${t.name}: ` + ($.circuits.filter((t) => t.room_id === e).map((e) => e.display_name).join(", ") || "No circuits assigned"));
 }
-function Wd(e) {
+function Zd(e) {
 	return JSON.stringify([e.active_device_gid, e.circuits.map((e) => e.channel_name).sort()]);
 }
-function Gd() {
-	Ed = Wd($), Q("panel").textContent = `Panel: ${$.active_device_gid || "No readings yet"}. ` + ($.other_panel_bindings ? `${$.other_panel_bindings} mappings from other panels are preserved.` : "");
+function Qd() {
+	Nd = Zd($), Q("panel").textContent = `Panel: ${$.active_device_gid || "No readings yet"}. ` + ($.other_panel_bindings ? `${$.other_panel_bindings} mappings from other panels are preserved.` : "");
 	let e = Q("mappings");
 	e.replaceChildren();
 	for (let t of $.circuits) {
-		let n = Ld("label", t.display_name + (t.missing ? " (not reported)" : "")), r = document.createElement("select");
+		let n = Wd("label", t.display_name + (t.missing ? " (not reported)" : "")), r = document.createElement("select");
 		r.setAttribute("aria-label", `Room for ${t.display_name}`), r.dataset.channel = t.channel_name;
-		let i = Ld("option", "Unassigned");
+		let i = Wd("option", "Unassigned");
 		i.value = "", r.append(i);
-		for (let e of bd.plan.rooms) {
-			let t = Ld("option", `${Iu(bd.plan, e)} · ${e.name}`);
+		for (let e of Dd.plan.rooms) {
+			let t = Wd("option", `${Iu(Dd.plan, e)} · ${e.name}`);
 			t.value = e.id, r.append(t);
 		}
 		r.value = t.room_id || "", r.addEventListener("change", () => {
-			Cd = !0, Q("save").disabled = Td || Fd.dirty, Q("save-status").textContent = "Unsaved room mappings";
+			Ad = !0, Q("save").disabled = Md || Hd.dirty, Q("save-status").textContent = "Unsaved room mappings";
 		}), n.append(r), e.append(n);
 	}
 }
-async function Kd() {
-	if (!bd || wd || document.hidden) return;
-	wd = !0;
-	let e = Dd;
+async function $d() {
+	if (!Dd || jd || document.hidden) return;
+	jd = !0;
+	let e = Pd;
 	try {
-		let t = await Id("state");
-		if (e !== Dd || ((t.revision !== bd.revision || Wd(t) !== Ed) && (Td = !0, Fd.block(!0), Q("save").disabled = !0, Q("save-status").textContent = "The saved plan or panel circuits changed. Reload the saved plan before editing."), t.revision !== bd.revision)) return;
-		$ = t, Rd();
+		let t = await Ud("state");
+		if (e !== Pd || ((t.revision !== Dd.revision || Zd(t) !== Nd) && (Md = !0, Hd.block(!0), Q("save").disabled = !0, Q("save-status").textContent = "The saved plan or panel circuits changed. Reload the saved plan before editing."), t.revision !== Dd.revision)) return;
+		$ = t, Gd();
 	} catch (t) {
-		if (e !== Dd) return;
+		if (e !== Pd) return;
 		$ && ($ = {
 			...$,
 			online: !1,
@@ -13866,51 +13982,51 @@ async function Kd() {
 				watts: null,
 				reporting_circuits: 0
 			}))
-		}, Rd()), Q("status").textContent = `${t.message} Last received history retained; live power unavailable.`;
+		}, Gd()), Q("status").textContent = `${t.message} Last received history retained; live power unavailable.`;
 	} finally {
-		wd = !1;
+		jd = !1;
 	}
 }
-async function qd() {
-	let e = ++Dd;
+async function ef() {
+	let e = ++Pd;
 	Q("save").disabled = !0;
-	let t = await Id("config"), n = await Id("state");
-	if (e === Dd) {
+	let t = await Ud("config"), n = await Ud("state");
+	if (e === Pd) {
 		if (n.revision !== t.revision) throw Error("Plan changed while loading. Reload the saved plan.");
-		bd = t, $ = n, Ad = null, jd = null, ++Nd, Cd = !1, Td = !1, Q("name").textContent = `${bd.plan.name}${bd.example ? " · Example layout, not your measured home" : ""}`, Q("save-status").textContent = "", Gd(), Vd(), Fd.setConfig(bd, $.sensors), Fd.setLevel(kd), Pd.hidden = !1, xd?.dispose(), xd = null, Q("render-error").hidden = !0;
+		Dd = t, $ = n, Ld = null, Rd = null, ++Bd, Ad = !1, Md = !1, Q("name").textContent = `${Dd.plan.name}${Dd.example ? " · Example layout, not your measured home" : ""}`, Q("save-status").textContent = "", Qd(), Jd(), Hd.setConfig(Dd, $.sensors), Hd.setLevel(Id), Vd.hidden = !1, Od?.dispose(), Od = null, Q("render-error").hidden = !0;
 		try {
-			xd = Xu(Q("canvas"), Q("labels"), bd.plan, Ud);
+			Od = rd(Q("canvas"), Q("labels"), Dd.plan, Xd);
 		} catch (e) {
 			Q("render-error").hidden = !1, Q("render-error").textContent = "3D rendering is unavailable in this browser. Room data and mappings still work below.", console.warn("Home 3D renderer unavailable:", e.message);
 		}
-		xd?.setLevel(kd), Rd(), Q("metric").value === "temperature_f" && zd(), location.hash === "#home3d-floor-plan" && Q("floor-plan").scrollIntoView({ block: "start" });
+		Od?.setLevel(Id), Gd(), Q("metric").value === "temperature_f" && Kd(), location.hash === "#home3d-floor-plan" && Q("floor-plan").scrollIntoView({ block: "start" });
 	}
 }
-async function Jd(e, t, n = bd.sensors) {
-	if (Od) return !1;
-	Od = !0, Fd.setSaving(!0), Q("save-status").textContent = "Saving...";
+async function tf(e, t, n = Dd.sensors) {
+	if (Fd) return !1;
+	Fd = !0, Hd.setSaving(!0), Q("save-status").textContent = "Saving...";
 	for (let e of Q("mappings").querySelectorAll("select")) e.disabled = !0;
 	Q("save").disabled = !0;
 	try {
-		return await Id("config", {
+		return await Ud("config", {
 			method: "PUT",
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify({
 				plan: e,
 				bindings: t,
 				sensors: n,
-				revision: bd.revision
+				revision: Dd.revision
 			})
-		}), await qd(), Q("save-status").textContent = "Saved", !0;
+		}), await ef(), Q("save-status").textContent = "Saved", !0;
 	} catch (e) {
-		return Q("save-status").textContent = e.message, Q("save").disabled = Td || !Cd, !1;
+		return Q("save-status").textContent = e.message, Q("save").disabled = Md || !Ad, !1;
 	} finally {
-		Od = !1, Fd.setSaving(!1);
+		Fd = !1, Hd.setSaving(!1);
 		for (let e of Q("mappings").querySelectorAll("select")) e.disabled = !1;
 	}
 }
-function Yd() {
-	let e = new Set($.circuits.map((e) => e.channel_name)), t = bd.bindings.filter((t) => t.device_gid !== $.active_device_gid || !e.has(t.channel_name));
+function nf() {
+	let e = new Set($.circuits.map((e) => e.channel_name)), t = Dd.bindings.filter((t) => t.device_gid !== $.active_device_gid || !e.has(t.channel_name));
 	for (let e of Q("mappings").querySelectorAll("select")) e.value && t.push({
 		device_gid: $.active_device_gid,
 		channel_name: e.dataset.channel,
@@ -13918,55 +14034,57 @@ function Yd() {
 	});
 	return t;
 }
-Q("save").addEventListener("click", () => Jd(bd.plan, Yd())), Q("level").addEventListener("change", Hd), Q("metric").addEventListener("change", () => {
+Q("save").addEventListener("click", () => tf(Dd.plan, nf())), Q("level").addEventListener("change", Yd), Q("metric").addEventListener("change", () => {
 	if (!$) return;
 	let e = new URL(location.href);
-	e.searchParams.set("metric", Q("metric").value), history.replaceState(null, "", e), Rd(), Q("metric").value === "temperature_f" && !Ad && zd();
+	e.searchParams.set("metric", Q("metric").value), history.replaceState(null, "", e), Gd(), Q("metric").value === "temperature_f" && !Ld && Kd();
+}), Q("temperature-field").addEventListener("change", () => {
+	$ && Gd();
 }), Q("temperature-window").addEventListener("change", () => {
-	jd = null, zd();
+	Rd = null, Kd();
 }), Q("temperature-time").addEventListener("input", () => {
-	jd = Number(Q("temperature-time").value), Rd();
+	Rd = Number(Q("temperature-time").value), Gd();
 }), Q("temperature-time").addEventListener("wheel", (e) => {
-	if (!Ad || Q("temperature-time").disabled) return;
+	if (!Ld || Q("temperature-time").disabled) return;
 	e.preventDefault();
 	let t = Q("temperature-time");
-	t.value = Math.max(0, Math.min(Number(t.max), Number(t.value) + (e.deltaY > 0 ? -1 : 1))), jd = Number(t.value), Rd();
-}, { passive: !1 }), Q("temperature-older").addEventListener("click", () => Bd(-1)), Q("temperature-newer").addEventListener("click", () => Bd(1)), Q("temperature-live").addEventListener("click", () => {
-	Md = null, jd = null, Rd(), zd();
-}), Q("reset").addEventListener("click", () => xd?.reset()), Q("refresh").addEventListener("click", Kd), Q("reload").addEventListener("click", () => {
-	(!Cd && !Fd.dirty || confirm("Discard unsaved floor-plan and mapping changes and reload?")) && qd().catch((e) => {
+	t.value = Math.max(0, Math.min(Number(t.max), Number(t.value) + (e.deltaY > 0 ? -1 : 1))), Rd = Number(t.value), Gd();
+}, { passive: !1 }), Q("temperature-older").addEventListener("click", () => qd(-1)), Q("temperature-newer").addEventListener("click", () => qd(1)), Q("temperature-live").addEventListener("click", () => {
+	zd = null, Rd = null, Gd(), Kd();
+}), Q("reset").addEventListener("click", () => Od?.reset()), Q("refresh").addEventListener("click", $d), Q("reload").addEventListener("click", () => {
+	(!Ad && !Hd.dirty || confirm("Discard unsaved floor-plan and mapping changes and reload?")) && ef().catch((e) => {
 		Q("status").textContent = e.message;
 	});
 }), Q("import").addEventListener("change", async (e) => {
 	let t = e.target.files[0];
-	if (e.target.value = "", t && bd) try {
+	if (e.target.value = "", t && Dd) try {
 		if (t.size > 256e3) throw Error("Floor plan must be smaller than 250 KB.");
 		let e = JSON.parse(await t.text());
-		confirm("Replace the floor plan and clear all saved room mappings and sensor placements, including other panels?") && await Jd(e, [], []);
+		confirm("Replace the floor plan and clear all saved room mappings and sensor placements, including other panels?") && await tf(e, [], []);
 	} catch (e) {
 		Q("save-status").textContent = e.message;
 	}
 }), Q("export").addEventListener("click", () => {
-	if (!bd) return;
-	let e = URL.createObjectURL(new Blob([JSON.stringify(bd.plan, null, 2)], { type: "application/json" })), t = document.createElement("a");
+	if (!Dd) return;
+	let e = URL.createObjectURL(new Blob([JSON.stringify(Dd.plan, null, 2)], { type: "application/json" })), t = document.createElement("a");
 	t.href = e, t.download = "floor-plan.json", t.click(), setTimeout(() => URL.revokeObjectURL(e), 1e3);
 }), document.addEventListener("visibilitychange", () => {
-	document.hidden || Kd();
+	document.hidden || $d();
 }), window.addEventListener("beforeunload", (e) => {
-	(Cd || Fd.dirty) && (e.preventDefault(), e.returnValue = "");
+	(Ad || Hd.dirty) && (e.preventDefault(), e.returnValue = "");
 }), window.addEventListener("pagehide", () => {
-	clearInterval(Sd), xd?.dispose(), xd = null;
+	clearInterval(kd), Od?.dispose(), Od = null;
 }), window.addEventListener("pageshow", (e) => {
-	e.persisted && Xd();
+	e.persisted && rf();
 });
-async function Xd() {
-	clearInterval(Sd);
+async function rf() {
+	clearInterval(kd);
 	try {
-		await qd();
+		await ef();
 	} catch (e) {
 		Q("status").textContent = e.message;
 	}
-	Sd = setInterval(Kd, 3e4);
+	kd = setInterval($d, 3e4);
 }
-Xd();
+rf();
 //#endregion

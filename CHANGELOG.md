@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Home 3D temperature overlay: an optional **Estimate between sensors** view draws a gradient between placed sensors on the same floor, using readings already recorded. It is off by default and needs two fresh sensors on a floor. Ported from house-twin.
 - Structured logging everywhere: one `log_setup.py` (key=value or JSON lines via `LOG_FORMAT`, `LOG_LEVEL`, per-logger `LOG_LEVELS`) used by the poller, dashboard and the Kasa, EcoSense, Mitsubishi, Aqara and climate collectors. Each process logs one `startup` line with its non-secret configuration; every poll cycle logs duration, device and reading counts, API retries and errors with HTTP status, detected gaps with missed polls, rows pruned/compacted and hourly rows written. The Emporia account email is no longer logged.
 - Durable hourly energy: a new `energy_hourly` table keeps per-channel hourly kWh (mains, circuits, and solar/battery channels when present) with observed seconds, filled each poll, after CSV imports and by a one-time backfill, and never pruned by `DB_RETENTION_DAYS`.
 - Solar and battery guidance: `/guidance` and `/api/guidance` model PV and battery sizing from stored history for the current house and with the water heater removed, replaced by a heat pump unit or timer-shifted to solar hours; `scripts/solar_guidance_report.py` produces the same tables from an export. Analysis in docs/solar-battery-guidance.md.

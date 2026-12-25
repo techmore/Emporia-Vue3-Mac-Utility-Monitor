@@ -8,6 +8,7 @@ import { sensorKey, sensorReading } from './sensors.js';
 import { levelsFor, itemLevel, planForLevel, stairTreads, floorTiles } from './levels.js';
 import { buildBarnGable } from './barn-roof.js';
 import { temperatureBand } from './temperatures.js';
+import { fieldLevels, paintField } from './temperature-field.js';
 import { placeTemperatureLabels, appendTemperatureTrend } from './temperature-display.js';
 
 // Strong enough to read as the room's colour, light enough to see furniture and sensors inside.
@@ -71,7 +72,7 @@ export function createView(canvas, labelContainer, plan, onPick, options = {}) {
     });
     if(options.gableAttic && /attic/i.test(level.id+' '+level.name)) group.add(buildBarnGable(normalized.bounds,normalized.wallHeight));
     scene.add(group);
-    return {level,group,floors:house.floors,volumes};
+    return {level,group,floors:house.floors,volumes,field:null};
   });
   const flights=(plan.stairs || []).map(stair=>{
     const group=new THREE.Group();
@@ -98,7 +99,49 @@ export function createView(canvas, labelContainer, plan, onPick, options = {}) {
         floor.material.depthWrite = opacity >= 1;
         floor.material.needsUpdate = true;
       }
+      if (model.field) model.field.material.opacity = opacity;
     }
+  }
+  // One texture per level, laid just above its floor tiles so stair and hatch openings stay open.
+  function buildField(model) {
+    const rects=plan.rooms.filter(room=>itemLevel(room,plan)===model.level.id).map(room=>room.rect);
+    const x=Math.min(...rects.map(r=>r[0])),z=Math.min(...rects.map(r=>r[1]));
+    const rect=[x,z,Math.max(...rects.map(r=>r[0]+r[2]))-x,Math.max(...rects.map(r=>r[1]+r[3]))-z];
+    const cells=length=>Math.max(8,Math.min(96,Math.round(length*8)));
+    const columns=cells(rect[2]),rows=cells(rect[3]);
+    const texture=new THREE.DataTexture(new Uint8Array(columns*rows*4),columns,rows);
+    texture.colorSpace=THREE.SRGBColorSpace;texture.magFilter=texture.minFilter=THREE.LinearFilter;
+    const material=new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false,toneMapped:false});
+    const group=new THREE.Group();
+    for(const floor of model.floors){
+      if(!floor.geometry.attributes.position)continue;
+      floor.updateMatrix();
+      const geometry=floor.geometry.clone().applyMatrix4(floor.matrix);
+      const position=geometry.attributes.position,uv=geometry.attributes.uv;
+      for(let i=0;i<position.count;i++)uv.setXY(i,(position.getX(i)-rect[0])/rect[2],(position.getZ(i)-rect[1])/rect[3]);
+      const mesh=new THREE.Mesh(geometry,material);
+      mesh.position.y=.015;mesh.renderOrder=1;mesh.raycast=()=>{};group.add(mesh);
+    }
+    if(model.level.elevation>levels[0].elevation && selectedLevel==='all')material.opacity=upperOpacity;
+    model.group.add(group);
+    return {group,material,texture,rect,columns,rows};
+  }
+  // Returns the levels drawn as an estimate; the others keep their room colours.
+  function updateFields(sensors) {
+    const drawn=sensors?fieldLevels(plan,sensors):new Map();
+    const bands=Object.fromEntries(['cold','comfortable','warm','hot'].map(band=>{
+      const hex=new THREE.Color(css.getPropertyValue(`--temperature-${band}`).trim()).getHex();
+      return [band,[hex>>16,hex>>8&255,hex&255]];
+    }));
+    for(const model of models){
+      const points=drawn.get(model.level.id);
+      if(model.field)model.field.group.visible=Boolean(points);
+      if(!points)continue;
+      const field=model.field ??= buildField(model);
+      field.texture.image.data.set(paintField(points,field.rect,field.columns,field.rows,bands));
+      field.texture.needsUpdate=true;
+    }
+    return drawn;
   }
   const accesses=(plan.accesses || []).map(access=>{
     const group=new THREE.Group(),[x,z,w,d]=access.rect;
@@ -263,7 +306,7 @@ export function createView(canvas, labelContainer, plan, onPick, options = {}) {
       if(!bounds.isEmpty()){bounds.getBoundingSphere(sphere);center.copy(sphere.center);}
       reset();
     },
-    update(rooms, metric, format, sensors=[], history=null) {
+    update(rooms, metric, format, sensors=[], history=null, estimate=false) {
       const placed=sensors.filter(row=>row.placement);
       const keys=new Set(placed.map(sensorKey));
       for(const [key,pole] of poles)if(!keys.has(key)){pole.removeFromParent();pole.geometry.dispose();pole.material.dispose();poles.delete(key);}
@@ -310,6 +353,7 @@ export function createView(canvas, labelContainer, plan, onPick, options = {}) {
           label.node.setAttribute('aria-label',`${name}, ${display.value==null?'no reading':display.value.toFixed(1)+' degrees Fahrenheit'}, ${display.status}, open history`);
         }else label.node.textContent=`${row.name} · ${reading}${row.placement.mount==='pole-base'?' · pole base':''}${row.stale?' · stale':''}`;
       }
+      const estimated = updateFields(estimate && metric==='temperature_f' ? sensors : null);
       const maximum = Math.max(1, ...rooms.map(room => Math.max(0, room[metric] ?? 0)));
       for (const label of labels) {
         const room = rooms.find(row => row.id === label.id);
@@ -320,7 +364,7 @@ export function createView(canvas, labelContainer, plan, onPick, options = {}) {
         const volume=volumes.get(label.id);
         if(volume)volume.mesh.visible=false;
         if(metric==='temperature_f'){
-          const band=temperatureBand(room.temperature_f);
+          const band=estimated.has(label.level) ? null : temperatureBand(room.temperature_f);
           const color=band?css.getPropertyValue(`--temperature-${band}`).trim():css.getPropertyValue('--text-light').trim();
           material.emissive.set(color);material.emissiveIntensity=band ? .55 : 0;
           if(band)material.color.set(color);
