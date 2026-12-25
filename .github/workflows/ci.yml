@@ -161,16 +161,6 @@ jobs:
           chmod +x "$HOME/.local/bin/energy-monitor"
           systemd-analyze --user verify linux/energy-monitor-client.service
 
-  swift-typecheck:
-    runs-on: macos-latest
-    timeout-minutes: 20
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Type-check the Mac app sources
-        run: xcrun swiftc -typecheck -sdk "$(xcrun --show-sdk-path)" EnergyMonitorApp/Sources/*.swift
-
   python-linux:
     # The production collector runs on Linux (Incus); the Python suite and the Flask smoke test must pass there too.
     runs-on: ubuntu-latest
@@ -261,5 +251,7 @@ jobs:
           assert client.get('/api/house-control/state').status_code == 200
           PY
 
+      # Also the check that the Mac app sources compile: release.sh runs swiftc over
+      # all of EnergyMonitorApp/Sources.
       - name: Compile and package release
         run: ./release.sh
