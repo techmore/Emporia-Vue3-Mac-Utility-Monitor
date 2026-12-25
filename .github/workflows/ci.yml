@@ -59,7 +59,9 @@ jobs:
     # The real indicator needs the Wingpanel and Granite development packages, which only elementary's image carries.
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    container: ghcr.io/elementary/docker:next-unstable
+    # Pinned: next-unstable is rebuilt daily and a newer build stopped compiling the indicator with no
+    # change here. This digest last passed on 2026-12-16. Move it forward on purpose.
+    container: ghcr.io/elementary/docker@sha256:16094245c002e2041b4680cb216509815352ad985d347c44692ef3d6fc03be88
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build the Wingpanel indicator with meson and run its tests
